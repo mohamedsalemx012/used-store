@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوق المستعمل | منتجات مختارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #14181f;
+      --muted: #647084;
+      --border: #e5e9f0;
+      --primary: #111827;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --danger: #dc2626;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+    }
+
+    .store-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .store-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f9fafb;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+      width: 100%;
+      padding: 12px;
+      font-size: 0.95rem;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .info-bar {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.ok {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-msg.err {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    @media (min-width: 640px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .controls input {
+        max-width: 320px;
+      }
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #eef2f6;
+      display: block;
+    }
+
+    .product-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .condition {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .owner-controls {
+      display: none;
+      gap: 8px;
+    }
+
+    .owner-mode .owner-controls {
+      display: flex;
+    }
+
+    .owner-controls button {
+      flex: 1;
+    }
+
+    .empty {
+      text-align: center;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 36px 18px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div>
+        <div class="store-title" id="displayStoreName">مبيعات مستعملة</div>
+        <div class="store-sub" id="displayStoreSub">التسليم في الإسكندرية أو شحن • تواصل مباشر واتساب</div>
+      </div>
+      <button class="btn btn-dark" id="toggleAdminBtn" type="button">+ إضافة / إدارة</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="info-bar" id="storeNotice">
+      جميع المنتجات المعروضة بحالة واضحة وأسعار مباشرة. اضغط على «اطلب عبر واتساب» للحجز أو الاستفسار.
+    </div>
+
+    <div class="status-msg" id="statusMsg"></div>
+
+    <!-- لوحة إضافة المنتجات (تظهر بعد إدخال الرقم السري) -->
+    <section class="admin-panel" id="adminPanel">
+      <h2>إضافة منتج جديد (يُحفظ أونلاين للجميع)</h2>
+      <form id="productForm">
+        <div class="form-grid">
+          <div>
+            <label for="pTitle">اسم المنتج *</label>
+            <input type="text" id="pTitle" placeholder="مثال: سماعة لاسلكية / شاشة / كرسي" required />
+          </div>
+
+          <div>
+            <label for="pPrice">السعر *</label>
+            <input type="text" id="pPrice" placeholder="مثال: 850 ج.م" required />
+          </div>
+
+          <div>
+            <label for="pCategory">القسم</label>
+            <select id="pCategory">
+              <option value="إلكترونيات">إلكترونيات</option>
+              <option value="أجهزة ومنزل">أجهزة ومنزل</option>
+              <option value="أدوات ومكتبي">أدوات ومكتبي</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pCondition">الحالة</label>
+            <select id="pCondition">
+              <option value="كسر زيرو">كسر زيرو</option>
+              <option value="ممتازة">ممتازة</option>
+              <option value="جيدة جداً">جيدة جداً</option>
+              <option value="مقبولة">مقبولة</option>
+            </select>
+          </div>
+
+          <div class="full-width">
+            <label for="pImageFile">صورة المنتج من الموبايل أو الجهاز</label>
+            <input type="file" id="pImageFile" accept="image/*" />
+          </div>
+
+          <div class="full-width">
+            <label for="pImageUrl">أو رابط صورة مباشر (اختياري)</label>
+            <input type="url" id="pImageUrl" placeholder="https://..." />
+          </div>
+
+          <div class="full-width">
+            <label for="pDesc">وصف مختصر وحالة المنتج</label>
+            <textarea id="pDesc" placeholder="اكتب مدة الاستخدام، المشتملات، أو أي ملاحظات بصراحة..."></textarea>
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button type="submit" class="btn btn-dark" id="publishBtn">نشر المنتج</button>
+          <button type="button" class="btn btn-outline" id="lockAdminBtn">إغلاق لوحة الإدارة</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- البحث والتصفية -->
+    <div class="controls">
+      <div class="filters" id="categoryChips">
+        <button class="chip active" data-cat="الكل" type="button">الكل</button>
+        <button class="chip" data-cat="إلكترونيات" type="button">إلكترونيات</button>
+        <button class="chip" data-cat="أجهزة ومنزل" type="button">أجهزة ومنزل</button>
+        <button class="chip" data-cat="أدوات ومكتبي" type="button">أدوات ومكتبي</button>
+        <button class="chip" data-cat="أخرى" type="button">أخرى</button>
+      </div>
+      <input type="search" id="searchInput" placeholder="ابحث عن منتج..." />
+    </div>
+
+    <!-- عرض المنتجات -->
+    <section class="grid" id="productsGrid">
+      <div class="empty">جاري تحميل المنتجات...</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://otexxcekueowiflptsah.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_G4VjSzmCa1NOOhM1jCBC6g_sXc_nSOG';
+    const STORAGE_BUCKET = 'product-images';
+    const ADMIN_PIN = '1234';
+    const WHATSAPP_PHONE = '201557270937';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let products = [];
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+    let ownerMode = false;
+
+    const statusEl = document.getElementById('statusMsg');
+    const gridEl = document.getElementById('productsGrid');
+    const adminPanelEl = document.getElementById('adminPanel');
+    const publishBtn = document.getElementById('publishBtn');
+
+    function showStatus(msg, type = 'ok') {
+      statusEl.textContent = msg;
+      statusEl.className = `status-msg show ${type}`;
+    }
+
+    function hideStatus() {
+      statusEl.className = 'status-msg';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildWhatsAppUrl(product) {
+      const cleanPhone = (WHATSAPP_PHONE || '').replace(/\D/g, '');
+      const text = `مرحباً، مهتم بشراء المنتج: ${product.title} (${product.price})`;
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+    }
+
+    async function loadProducts() {
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        gridEl.innerHTML = `<div class="empty">تعذر تحميل المنتجات حالياً.</div>`;
+        showStatus('خطأ في الاتصال بقاعدة البيانات: ' + error.message, 'err');
+        return;
+      }
+
+      products = data || [];
+      renderProducts();
+    }
+
+    async function uploadProductImage(file) {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(fileName, file, {
+          cacheControl: '3600',
+          upsert: false
+        });
+
+      if (error) {
+        throw new Error('فشل رفع الصورة: ' + error.message);
+      }
+
+      const { data } = supabase.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(fileName);
+
+      return data.publicUrl;
+    }
+
+    function renderProducts() {
+      document.body.classList.toggle('owner-mode', ownerMode);
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'الكل' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          (p.title || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="empty">لا توجد منتجات معروضة حالياً.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(p => {
+        const imgSrc = p.image_url || 'https://via.placeholder.com/600x400?text=No+Image';
+        const waLink = buildWhatsAppUrl(p);
+        return `
+          <article class="product-card">
+            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.title)}" class="product-img" loading="lazy" />
+            <div class="product-body">
+              <div>
+                <div class="meta-row">
+                  <span class="badge">${escapeHtml(p.category)}</span>
+                  <span class="condition">الحالة: ${escapeHtml(p.condition)}</span>
+                </div>
+                <h3 class="product-title">${escapeHtml(p.title)}</h3>
+                <div class="product-price">${escapeHtml(p.price)}</div>
+                <p class="product-desc">${escapeHtml(p.description || '')}</p>
+              </div>
+
+              <div class="product-footer">
+                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                  اطلب عبر واتساب
+                </a>
+                <div class="owner-controls">
+                  <button type="button" class="btn btn-danger" onclick="window.removeProduct('${p.id}')">تم البيع / حذف</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.removeProduct = async function(id) {
+      if (!ownerMode) return;
+      hideStatus();
+      const { error } = await supabase.from('products').delete().eq('id', id);
+      if (error) {
+        showStatus('تعذر حذف المنتج: ' + error.message, 'err');
+        return;
+      }
+      products = products.filter(p => p.id !== id);
+      renderProducts();
+      showStatus('تم حذف المنتج بنجاح.', 'ok');
+    };
+
+    document.getElementById('toggleAdminBtn').addEventListener('click', () => {
+      if (ownerMode) {
+        ownerMode = false;
+        adminPanelEl.classList.remove('open');
+        renderProducts();
+        return;
+      }
+      const pin = prompt('أدخل الرقم السري للإدارة:');
+      if (pin === ADMIN_PIN) {
+        ownerMode = true;
+        adminPanelEl.classList.add('open');
+        renderProducts();
+      } else if (pin !== null) {
+        showStatus('الرقم السري غير صحيح.', 'err');
+      }
+    });
+
+    document.getElementById('lockAdminBtn').addEventListener('click', () => {
+      ownerMode = false;
+      adminPanelEl.classList.remove('open');
+      renderProducts();
+    });
+
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideStatus();
+
+      const title = document.getElementById('pTitle').value.trim();
+      const price = document.getElementById('pPrice').value.trim();
+      const category = document.getElementById('pCategory').value;
+      const condition = document.getElementById('pCondition').value;
+      const description = document.getElementById('pDesc').value.trim();
+      const fileInput = document.getElementById('pImageFile');
+      const urlInput = document.getElementById('pImageUrl').value.trim();
+
+      publishBtn.disabled = true;
+      publishBtn.textContent = 'جاري النشر...';
+
+      try {
+        let imageUrl = urlInput;
+        if (fileInput.files && fileInput.files[0]) {
+          imageUrl = await uploadProductImage(fileInput.files[0]);
+        }
+
+        const { data, error } = await supabase
+          .from('products')
+          .insert([{
+            title,
+            price,
+            category,
+            condition,
+            description,
+            image_url: imageUrl
+          }])
+          .select()
+          .single();
+
+        if (error) {
+          throw new Error('تعذر حفظ المنتج: ' + error.message);
+        }
+
+        products.unshift(data);
+        renderProducts();
+        e.target.reset();
+        showStatus('تم نشر المنتج وحفظه أونلاين بنجاح!', 'ok');
+      } catch (err) {
+        showStatus(err.message || 'حدث خطأ أثناء النشر.', 'err');
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = 'نشر المنتج';
+      }
+    });
+
+    document.getElementById('categoryChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      renderProducts();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    loadProducts();
+  </script>
+</body>
+</html>
