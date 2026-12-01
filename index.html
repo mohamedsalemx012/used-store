@@ -65,12 +65,14 @@ dialog h2{font-size:1.1rem;margin-bottom:12px}
 .badge.cond{inset-inline-start:8px;background:var(--brand)}.badge.cnt{inset-inline-end:8px}
 .product-body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
 .product-title{font-size:.95rem;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.price{display:inline-flex;align-items:baseline;gap:5px;color:var(--brand);font-weight:800}
+.price{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;color:var(--brand);font-weight:800}
 .price .num{font-size:1.45rem;line-height:1.2}
 .price .cur{font-size:.8rem;font-weight:700}
+.price .old{font-size:.85rem;font-weight:700;color:var(--ink-muted);text-decoration:line-through}
+.detail-price .old{font-size:1.1rem}
 .product-price{align-self:flex-start;margin-top:auto;padding:2px 10px;border-radius:10px;background:#E6F4F1}
 .owner-controls{display:none;padding:0 12px 12px}
-.owner-mode .owner-controls{display:block}
+.owner-mode .owner-controls{display:flex;flex-direction:column;gap:6px}
 .owner-controls button{width:100%}
 .empty{text-align:center;background:var(--surface);border:1px dashed var(--border);border-radius:14px;padding:36px 18px;color:var(--ink-muted);grid-column:1/-1;font-weight:700}
 .product-detail-view{display:none;margin-top:16px}
@@ -128,7 +130,7 @@ footer{max-width:1120px;margin:0 auto;padding:8px 16px 28px}
   <div class="status-msg" id="statusMsg"></div>
 
   <section class="admin-panel" id="adminPanel">
-    <h2>إضافة منتج جديد</h2>
+    <h2 id="panelTitle">إضافة منتج جديد</h2>
     <form id="productForm">
       <div class="form-grid">
         <div><label for="pTitle">اسم المنتج *</label><input type="text" id="pTitle" placeholder="مثال: سماعة لاسلكية / شاشة / كرسي" required /></div>
@@ -197,7 +199,7 @@ const MAX_FILES = 12;
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let products = [], loaded = false, sortBy = 'new';
-let ownerMode = false, files = [], curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
+let ownerMode = false, files = [], editingId = null, curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const getMedia = p => Array.isArray(p.media) && p.media.length ? p.media : (p.image_url ? [{ url: p.image_url, type: 'image' }] : []);
@@ -214,7 +216,11 @@ const fmtNum = s => {
   return /^\d+(\.\d+)?$/.test(n) ? Number(n).toLocaleString('en-US') : null;
 };
 const priceText = p => { const n = fmtNum(p.price); return n ? `${n} جنيه` : String(p.price || ''); };
-const priceHTML = (p, cls) => { const n = fmtNum(p.price); return `<div class="${cls} price">${n ? `<span class="num">${n}</span><span class="cur">جنيه</span>` : `<span class="num" style="font-size:1.1rem">${esc(p.price)}</span>`}</div>`; };
+const priceHTML = (p, cls) => {
+  const n = fmtNum(p.price), o = fmtNum(p.old_price);
+  const showOld = n && o && priceNum(p.old_price) > priceNum(p.price);
+  return `<div class="${cls} price">${n ? `<span class="num">${n}</span><span class="cur">جنيه</span>` : `<span class="num" style="font-size:1.1rem">${esc(p.price)}</span>`}${showOld ? `<s class="old">${o}</s>` : ''}</div>`;
+};
 const SHIP = `<div class="ship"><p>(متاح شحن داخل وخارج الاسكندرية ومتاح مكان للاستلام منه)</p><h4>مكان الاستلام :</h4><p>الإسكندرية محطة ترام فلمنج عند شبايك</p><h4>متاح شحن داخل الإسكندرية من خلال :</h4><p>اوبر / مرسول / اندريڤ</p><h4>متاح شحن خارج الإسكندرية من خلال :</h4><p>ارامكس او الموقف</p><p class="pay">في حالة الشحن الدفع بيكون مقدما كامل المبلغ + الشحن</p><p class="warn">لا يوجد استرجاع او استبدال</p></div>`;
 $('shipFooter').innerHTML = SHIP;
 
@@ -251,7 +257,7 @@ function cardHTML(p) {
       <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(cond(p.condition))}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}</div>
       <div class="product-body"><h3 class="product-title">${esc(p.title)}</h3>${priceHTML(p, 'product-price')}</div>
     </a>
-    <div class="owner-controls"><button type="button" class="btn btn-secondary btn-sm" data-del="${esc(p.id)}">تم البيع / حذف</button></div>
+    <div class="owner-controls"><button type="button" class="btn btn-primary btn-sm" data-edit="${esc(p.id)}">تعديل</button><button type="button" class="btn btn-secondary btn-sm" data-del="${esc(p.id)}">تم البيع / حذف</button></div>
   </article>`;
 }
 
@@ -314,7 +320,7 @@ function setOwner(on) {
   ownerMode = on;
   document.body.classList.toggle('owner-mode', on);
   $('ownerBar').classList.toggle('on', on);
-  if (!on) $('adminPanel').classList.remove('open');
+  if (!on) { $('adminPanel').classList.remove('open'); if (editingId) resetForm(); }
 }
 const openLogin = () => ownerMode ? $('adminPanel').classList.add('open') : $('loginDlg').showModal();
 supabase.auth.onAuthStateChange((_e, s) => setOwner(!!s));
@@ -330,8 +336,11 @@ $('loginForm').addEventListener('submit', async e => {
 });
 $('closeLogin').onclick = () => $('loginDlg').close();
 $('logoutBtn').onclick = () => supabase.auth.signOut();
-$('toggleAdminBtn').onclick = () => $('adminPanel').classList.toggle('open');
-$('lockAdminBtn').onclick = () => $('adminPanel').classList.remove('open');
+$('toggleAdminBtn').onclick = () => {
+  if ($('adminPanel').classList.contains('open') && !editingId) return $('adminPanel').classList.remove('open');
+  resetForm(); $('adminPanel').classList.add('open');
+};
+$('lockAdminBtn').onclick = () => { resetForm(); $('adminPanel').classList.remove('open'); };
 
 // الدخول مخفي عن الزوار: اضغط على الشعار 5 مرات، أو افتح الموقع بإضافة #admin للرابط
 $('storeBrandLink').addEventListener('click', e => {
@@ -345,8 +354,8 @@ $('storeBrandLink').addEventListener('click', e => {
 /* ---------- رفع الصور والفيديوهات ---------- */
 function renderPrev() {
   $('previews').innerHTML = files.map((f, i) => {
-    const u = URL.createObjectURL(f);
-    return `<div class="pv">${f.type.startsWith('video') ? `<video src="${u}" muted></video><i>▶</i>` : `<img src="${u}" alt="" />`}<button type="button" data-rm="${i}">×</button>${i ? '' : '<b>الغلاف</b>'}</div>`;
+    const isF = f instanceof File, u = isF ? URL.createObjectURL(f) : f.url, vid = isF ? f.type.startsWith('video') : f.type === 'video';
+    return `<div class="pv">${vid ? `<video src="${esc(u)}" muted></video><i>▶</i>` : `<img src="${esc(u)}" alt="" />`}<button type="button" data-rm="${i}">×</button>${i ? '' : '<b>الغلاف</b>'}</div>`;
   }).join('');
 }
 $('pickBtn').onclick = () => $('pFiles').click();
@@ -369,60 +378,34 @@ $('productForm').addEventListener('submit', async e => {
     const media = [];
     for (let i = 0; i < files.length; i++) {
       btn.textContent = `جاري رفع الملفات (${i + 1}/${files.length})...`;
-      media.push(await uploadFile(files[i]));
+      media.push(files[i] instanceof File ? await uploadFile(files[i]) : files[i]);
     }
     const url = $('pImageUrl').value.trim();
     if (url) media.push({ url, type: 'image' });
     btn.textContent = 'جاري النشر...';
     const cover = media.find(m => m.type === 'image');
-    const { data, error } = await supabase.from('products').insert([{
+    const row = {
       title: $('pTitle').value.trim(), price: $('pPrice').value.trim(),
       category: 'عام', condition: $('pCondition').value,
       description: $('pDesc').value.trim(), image_url: cover ? cover.url : '', media
-    }]).select().single();
-    if (error) throw new Error('تعذر حفظ المنتج: ' + error.message);
-    products.unshift(data);
-    files = []; renderPrev(); e.target.reset();
-    goHome(); renderProducts();
-    showStatus('تم نشر المنتج بنجاح.');
-  } catch (err) {
-    showStatus(err.message || 'حدث خطأ أثناء النشر.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'نشر المنتج';
-  }
-});
-
-async function removeProduct(id) {
-  if (!ownerMode || !confirm('هل تريد حذف هذا المنتج نهائياً؟')) return;
-  const { data, error } = await supabase.from('products').delete().eq('id', id).select();
-  if (error) return showStatus('تعذر حذف المنتج: ' + error.message);
-  if (!data || !data.length) return showStatus('لم يتم الحذف. تأكد من تسجيل الدخول وصلاحيات قاعدة البيانات.');
-  products = products.filter(p => String(p.id) !== String(id));
-  renderProducts(); route();
-  showStatus('تم حذف المنتج بنجاح.');
-}
-
-/* ---------- الأحداث ---------- */
-document.addEventListener('click', e => {
-  const t = e.target;
-  let b;
-  if ((b = t.closest('[data-del]'))) return removeProduct(b.dataset.del);
-  if ((b = t.closest('[data-rm]'))) { files.splice(+b.dataset.rm, 1); return renderPrev(); }
-  if ((b = t.closest('.th'))) { gIdx = +b.dataset.i; return setStage(); }
-  if ((b = t.closest('[data-dir]'))) step(+b.dataset.dir);
-});
-$('detailCard').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-$('detailCard').addEventListener('touchend', e => {
-  if (!e.target.closest('#stage') || e.target.closest('video')) return;
-  const dx = e.changedTouches[0].clientX - tx;
-  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
-});
-$('backToCatalogBtn').onclick = () => { location.hash = 'home'; };
-$('sortSel').onchange = e => { sortBy = e.target.value; renderProducts(); };
-window.addEventListener('hashchange', route);
-
-loadProducts();
-</script>
-</body>
-</html>
+    };
+    if (editingId) {
+      const cur = products.find(x => String(x.id) === String(editingId));
+      const a = priceNum(cur.price), b = priceNum(row.price);
+      let old = cur.old_price || null;
+      if (a > 0 && b > 0) old = b < a ? cur.price : b > a ? null : old;
+      else if (row.price !== cur.price) old = null;
+      if (old !== (cur.old_price || null)) row.old_price = old;
+      const { data, error } = await supabase.from('products').update(row).eq('id', editingId).select();
+      if (error) throw new Error('تعذر حفظ التعديلات: ' + error.message);
+      if (!data.length) throw new Error('لم يتم الحفظ. تأكد من تسجيل الدخول وصلاحيات قاعدة البيانات.');
+      products = products.map(x => String(x.id) === String(editingId) ? data[0] : x);
+      resetForm(); $('adminPanel').classList.remove('open');
+      renderProducts(); route();
+      showStatus('تم حفظ التعديلات.');
+    } else {
+      const { data, error } = await supabase.from('products').insert([row]).select().single();
+      if (error) throw new Error('تعذر حفظ المنتج: ' + error.message);
+      products.unshift(data);
+      resetForm(); goHome(); renderProducts();
+      showStatus('تم نشر المنتج بنجا
