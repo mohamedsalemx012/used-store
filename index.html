@@ -10,16 +10,12 @@
 <style>
 :root{--bg:#F4F6F9;--surface:#FFFFFF;--ink:#1E293B;--ink-muted:#475569;--border:#E2E8F0;--soft-tint:#F8FAFC;--brand:#0F766E;--wa:#16A34A}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:clip;-webkit-text-size-adjust:100%}
 .container{max-width:1120px;margin:0 auto;padding:0 16px}
 header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
-.header-inner{display:flex;align-items:center;gap:12px;padding:10px 0}
-.store-title{font-size:1.3rem;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap;user-select:none}
+.header-inner{display:flex;align-items:center;justify-content:center;padding:12px 0}
+.store-title{font-size:1.6rem;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap;user-select:none}
 .store-title b{color:var(--brand)}
-.search{flex:1;position:relative;max-width:560px;margin-inline:auto}
-.search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--ink-muted)}
-.search input{padding-inline-start:38px;border-radius:999px;background:var(--soft-tint)}
-@media(max-width:480px){.wa-head{display:none}}
 .ownerbar{display:none;background:#FEF3C7;border-top:1px solid #FDE68A;padding:8px 0;font-size:.85rem;font-weight:700}
 .ownerbar.on{display:block}
 .ownerbar .container{display:flex;align-items:center;gap:8px}
@@ -40,7 +36,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border);position:
 .form-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.full-width{grid-column:1/-1}}
 label{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}
-input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:.92rem;background:var(--surface);color:var(--ink)}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
 textarea{min-height:76px;resize:vertical}
 .admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -54,15 +50,11 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(92vw,360px);margin:aut
 dialog::backdrop{background:rgba(15,23,42,.55)}
 dialog h2{font-size:1.1rem;margin-bottom:12px}
 .err{color:#B91C1C;font-size:.85rem;font-weight:700;margin-top:8px;min-height:1.3em}
-.controls{margin:18px 0 10px}
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap}
-.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:.9rem;font-weight:700;color:var(--ink-muted)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px;font-size:.9rem;font-weight:700;color:var(--ink-muted)}
 .toolbar select{width:auto;padding:6px 10px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .product-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
 .product-card:hover{border-color:var(--ink);box-shadow:0 6px 18px rgba(15,23,42,.08)}
 .card-link{color:inherit;text-decoration:none;display:flex;flex-direction:column;flex:1}
@@ -72,9 +64,11 @@ dialog h2{font-size:1.1rem;margin-bottom:12px}
 .badge{position:absolute;top:8px;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,.8);color:#fff}
 .badge.cond{inset-inline-start:8px;background:var(--brand)}.badge.cnt{inset-inline-end:8px}
 .product-body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.product-cat{font-size:.75rem;color:var(--ink-muted);font-weight:700}
 .product-title{font-size:.95rem;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.product-price{font-size:1.1rem;font-weight:800;color:var(--brand);margin-top:auto}
+.price{display:inline-flex;align-items:baseline;gap:5px;color:var(--brand);font-weight:800}
+.price .num{font-size:1.45rem;line-height:1.2}
+.price .cur{font-size:.8rem;font-weight:700}
+.product-price{align-self:flex-start;margin-top:auto;padding:2px 10px;border-radius:10px;background:#E6F4F1}
 .owner-controls{display:none;padding:0 12px 12px}
 .owner-mode .owner-controls{display:block}
 .owner-controls button{width:100%}
@@ -82,8 +76,8 @@ dialog h2{font-size:1.1rem;margin-bottom:12px}
 .product-detail-view{display:none;margin-top:16px}
 .product-detail-view.active{display:block}
 .catalog-view.hidden{display:none}
-.detail-card{display:grid;grid-template-columns:1fr;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0 20px}
-@media(min-width:800px){.detail-card{grid-template-columns:1.1fr 1fr;padding:20px;gap:28px}}
+.detail-card{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0 20px}
+@media(min-width:800px){.detail-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:20px;gap:28px}}
 .stage{position:relative;aspect-ratio:1/1;background:#0F172A;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .stage img,.stage video{width:100%;height:100%;object-fit:contain}
 .stage .noimg{color:#fff}
@@ -96,18 +90,23 @@ dialog h2{font-size:1.1rem;margin-bottom:12px}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .meta-tag{background:var(--soft-tint);border:1px solid var(--border);font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:8px}
 .detail-title{font-size:1.3rem;font-weight:800;margin-bottom:6px}
-.detail-price{font-size:1.5rem;font-weight:800;color:var(--brand);margin-bottom:12px}
-.perks{list-style:none;margin-bottom:14px;font-size:.88rem;font-weight:700;color:var(--ink-muted)}
-.perks li::before{content:'✓ ';color:var(--wa)}
+.detail-price{display:flex;margin-bottom:12px}
+.detail-price .num{font-size:2rem}
 .detail-desc-box{background:var(--soft-tint);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
 .detail-desc-label{font-size:.85rem;font-weight:800;margin-bottom:4px}
 .detail-desc{font-size:.95rem;color:var(--ink-muted);white-space:pre-line}
 .sec{font-size:1.1rem;font-weight:800;margin:6px 0 12px}
 .buybar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));margin:20px -16px 0}
 .buybar small{display:block;color:var(--ink-muted);font-size:.75rem;font-weight:700;line-height:1.2}
-.buybar strong{font-size:1.1rem;color:var(--brand)}
-.buybar .btn{flex:1;max-width:320px}
-footer{text-align:center;color:var(--ink-muted);font-size:.85rem;font-weight:600;padding:28px 12px 24px}
+.buybar .price .num{font-size:1.5rem}
+.buybar>*{flex:1;text-align:center}
+.in-detail footer{display:none}
+footer{max-width:1120px;margin:0 auto;padding:8px 16px 28px}
+.ship{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.9rem;line-height:1.8}
+.ship h4{font-size:.9rem;font-weight:800;margin-top:10px}
+.ship p{color:var(--ink-muted);font-weight:600}
+.ship .pay{color:var(--ink);font-weight:800;margin-top:10px}
+.ship .warn{color:#B91C1C;font-weight:800;margin-top:10px}
 </style>
 </head>
 <body>
@@ -115,11 +114,6 @@ footer{text-align:center;color:var(--ink-muted);font-size:.85rem;font-weight:600
 <header>
   <div class="container header-inner">
     <a href="#home" class="store-title" id="storeBrandLink">used <b>deals</b></a>
-    <div class="search">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="searchInput" placeholder="ابحث عن منتج..." />
-    </div>
-    <a class="btn btn-wa wa-head" id="waHead" target="_blank" rel="noopener noreferrer">واتساب</a>
   </div>
   <div class="ownerbar" id="ownerBar">
     <div class="container">
@@ -139,7 +133,6 @@ footer{text-align:center;color:var(--ink-muted);font-size:.85rem;font-weight:600
       <div class="form-grid">
         <div><label for="pTitle">اسم المنتج *</label><input type="text" id="pTitle" placeholder="مثال: سماعة لاسلكية / شاشة / كرسي" required /></div>
         <div><label for="pPrice">السعر *</label><input type="text" id="pPrice" placeholder="مثال: 850 ج.م" required /></div>
-        <div><label for="pCategory">القسم</label><select id="pCategory"></select></div>
         <div><label for="pCondition">الحالة</label><select id="pCondition"></select></div>
         <div class="full-width">
           <label>صور وفيديوهات المنتج (أول ملف هو الغلاف)</label>
@@ -162,7 +155,6 @@ footer{text-align:center;color:var(--ink-muted);font-size:.85rem;font-weight:600
       <h1>منتجات مستعملة مختارة</h1>
       <p>تصفح الصور والفيديوهات واطلب مباشرة عبر واتساب.</p>
     </section>
-    <div class="controls"><div class="filters" id="categoryChips"></div></div>
     <div class="toolbar">
       <span id="resCount"></span>
       <select id="sortSel"><option value="new">الأحدث</option><option value="low">الأقل سعراً</option><option value="high">الأعلى سعراً</option></select>
@@ -173,12 +165,12 @@ footer{text-align:center;color:var(--ink-muted);font-size:.85rem;font-weight:600
   <section class="product-detail-view" id="productDetailView">
     <button type="button" class="btn btn-secondary" id="backToCatalogBtn">العودة إلى المنتجات</button>
     <div class="detail-card" id="detailCard"></div>
-    <div id="relatedWrap" hidden><h2 class="sec">منتجات مشابهة</h2><div class="grid" id="related"></div></div>
+    <div id="relatedWrap" hidden><h2 class="sec">منتجات أخرى</h2><div class="grid" id="related"></div></div>
     <div class="buybar" id="buyBar"></div>
   </section>
 </main>
 
-<footer>used deals — اطلب أي منتج مباشرة عبر واتساب</footer>
+<footer id="shipFooter"></footer>
 
 <dialog id="loginDlg">
   <h2>دخول المالك</h2>
@@ -197,13 +189,14 @@ const SUPABASE_URL = 'https://otexxcekueowiflptsah.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_G4VjSzmCa1NOOhM1jCBC6g_sXc_nSOG';
 const STORAGE_BUCKET = 'product-images';
 const WHATSAPP_PHONE = '201557270937';
-const CATEGORIES = ['إلكترونيات', 'أجهزة ومنزل', 'أدوات ومكتبي', 'أخرى'];
-const CONDITIONS = ['كسر زيرو', 'ممتازة', 'جيدة جداً', 'مقبولة'];
+const CONDITIONS = ['new', 'used like new', 'used-good', 'used-fair'];
+const OLD_COND = { 'كسر زيرو': 'new', 'ممتازة': 'used like new', 'جيدة جداً': 'used-good', 'مقبولة': 'used-fair' };
+const cond = c => OLD_COND[c] || c || '';
 const MAX_FILES = 12;
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let products = [], loaded = false, activeCategory = 'الكل', searchQuery = '', sortBy = 'new';
+let products = [], loaded = false, sortBy = 'new';
 let ownerMode = false, files = [], curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -214,8 +207,16 @@ const priceNum = s => {
   return m ? parseFloat(m[0]) : 0;
 };
 const waNumber = WHATSAPP_PHONE.replace(/\D/g, '');
-const waUrl = p => `https://wa.me/${waNumber}?text=` + encodeURIComponent(`مرحباً، مهتم بشراء المنتج: ${p.title} (${p.price})\n${location.origin}${location.pathname}#p-${p.id}`);
+const waUrl = p => `https://wa.me/${waNumber}?text=` + encodeURIComponent(`مرحباً، مهتم بشراء المنتج: ${p.title} (${priceText(p)})\n${location.origin}${location.pathname}#p-${p.id}`);
 const goHome = () => { if (location.hash.startsWith('#p-')) location.hash = 'home'; };
+const fmtNum = s => {
+  const n = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ج\.?\s?م\.?|جنيه|جنية|egp|le/gi, '').replace(/[٬,،\s]/g, '');
+  return /^\d+(\.\d+)?$/.test(n) ? Number(n).toLocaleString('en-US') : null;
+};
+const priceText = p => { const n = fmtNum(p.price); return n ? `${n} جنيه` : String(p.price || ''); };
+const priceHTML = (p, cls) => { const n = fmtNum(p.price); return `<div class="${cls} price">${n ? `<span class="num">${n}</span><span class="cur">جنيه</span>` : `<span class="num" style="font-size:1.1rem">${esc(p.price)}</span>`}</div>`; };
+const SHIP = `<div class="ship"><p>(متاح شحن داخل وخارج الاسكندرية ومتاح مكان للاستلام منه)</p><h4>مكان الاستلام :</h4><p>الإسكندرية محطة ترام فلمنج عند شبايك</p><h4>متاح شحن داخل الإسكندرية من خلال :</h4><p>اوبر / مرسول / اندريڤ</p><h4>متاح شحن خارج الإسكندرية من خلال :</h4><p>ارامكس او الموقف</p><p class="pay">في حالة الشحن الدفع بيكون مقدما كامل المبلغ + الشحن</p><p class="warn">لا يوجد استرجاع او استبدال</p></div>`;
+$('shipFooter').innerHTML = SHIP;
 
 function showStatus(msg) {
   $('statusMsg').textContent = msg;
@@ -224,8 +225,6 @@ function showStatus(msg) {
   showStatus.t = setTimeout(() => $('statusMsg').className = 'status-msg', 5000);
 }
 
-$('waHead').href = `https://wa.me/${waNumber}`;
-$('pCategory').innerHTML = CATEGORIES.map(c => `<option>${c}</option>`).join('');
 $('pCondition').innerHTML = CONDITIONS.map(c => `<option>${c}</option>`).join('');
 
 /* ---------- المنتجات ---------- */
@@ -249,25 +248,15 @@ function cardHTML(p) {
     : `<img src="${esc(c.url)}" alt="${esc(p.title)}" loading="lazy" />`;
   return `<article class="product-card">
     <a class="card-link" href="#p-${esc(p.id)}">
-      <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(p.condition)}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}</div>
-      <div class="product-body"><span class="product-cat">${esc(p.category)}</span><h3 class="product-title">${esc(p.title)}</h3><div class="product-price">${esc(p.price)}</div></div>
+      <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(cond(p.condition))}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}</div>
+      <div class="product-body"><h3 class="product-title">${esc(p.title)}</h3>${priceHTML(p, 'product-price')}</div>
     </a>
     <div class="owner-controls"><button type="button" class="btn btn-secondary btn-sm" data-del="${esc(p.id)}">تم البيع / حذف</button></div>
   </article>`;
 }
 
-function renderChips() {
-  $('categoryChips').innerHTML = ['الكل', ...CATEGORIES].map(c => {
-    const n = c === 'الكل' ? products.length : products.filter(p => p.category === c).length;
-    return `<button class="chip${c === activeCategory ? ' active' : ''}" data-cat="${c}" type="button">${c} (${n})</button>`;
-  }).join('');
-}
-
 function renderProducts() {
-  renderChips();
-  const q = searchQuery.trim().toLowerCase();
-  const list = products.filter(p => (activeCategory === 'الكل' || p.category === activeCategory) &&
-    (!q || (p.title || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q)));
+  const list = products.slice();
   if (sortBy !== 'new') list.sort((a, b) => sortBy === 'low' ? priceNum(a.price) - priceNum(b.price) : priceNum(b.price) - priceNum(a.price));
   $('resCount').textContent = `${list.length} منتج`;
   $('productsGrid').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">لا توجد منتجات مطابقة حالياً.</div>';
@@ -287,18 +276,19 @@ const step = d => { if (curMedia.length < 2) return; gIdx = (gIdx + d + curMedia
 function showDetail(p) {
   curMedia = getMedia(p); gIdx = 0;
   document.title = `${p.title} | used deals`;
+  document.body.classList.add('in-detail');
   const thumbs = curMedia.length > 1 ? `<div class="thumbs">${curMedia.map((x, i) => `<button type="button" class="th" data-i="${i}">${
     x.type === 'video' ? `<video src="${esc(x.url)}#t=0.1" preload="metadata" muted></video><i>▶</i>` : `<img src="${esc(x.url)}" alt="" />`}</button>`).join('')}</div>` : '';
   $('detailCard').innerHTML = `<div><div class="stage" id="stage"></div>${thumbs}</div>
     <div>
-      <div class="detail-meta"><span class="meta-tag">${esc(p.category || 'عام')}</span><span class="meta-tag">الحالة: ${esc(p.condition || 'غير محددة')}</span></div>
+      <div class="detail-meta"><span class="meta-tag">الحالة: ${esc(cond(p.condition) || 'غير محددة')}</span></div>
       <h1 class="detail-title">${esc(p.title)}</h1>
-      <div class="detail-price">${esc(p.price)}</div>
-      <ul class="perks"><li>صور وفيديوهات حقيقية للمنتج</li><li>تواصل مباشر مع البائع عبر واتساب</li></ul>
+      ${priceHTML(p, 'detail-price')}
       <div class="detail-desc-box"><div class="detail-desc-label">تفاصيل المنتج</div><p class="detail-desc">${esc((p.description || '').trim() || 'لا توجد تفاصيل إضافية مضافة لهذا المنتج.')}</p></div>
+      ${SHIP}
     </div>`;
-  $('buyBar').innerHTML = `<div><small>السعر</small><strong>${esc(p.price)}</strong></div><a class="btn btn-wa" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`;
-  const rel = products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+  $('buyBar').innerHTML = `<div><small>السعر</small>${priceHTML(p, '')}</div><a class="btn btn-wa" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`;
+  const rel = products.filter(x => x.id !== p.id).slice(0, 4);
   $('relatedWrap').hidden = !rel.length;
   $('related').innerHTML = rel.map(cardHTML).join('');
   setStage();
@@ -313,6 +303,7 @@ function route() {
   const p = m && products.find(x => String(x.id) === decodeURIComponent(m[1]));
   if (p) return showDetail(p);
   document.title = 'used deals';
+  document.body.classList.remove('in-detail');
   $('detailCard').innerHTML = '';
   $('productDetailView').classList.remove('active');
   $('catalogView').classList.remove('hidden');
@@ -386,7 +377,7 @@ $('productForm').addEventListener('submit', async e => {
     const cover = media.find(m => m.type === 'image');
     const { data, error } = await supabase.from('products').insert([{
       title: $('pTitle').value.trim(), price: $('pPrice').value.trim(),
-      category: $('pCategory').value, condition: $('pCondition').value,
+      category: 'عام', condition: $('pCondition').value,
       description: $('pDesc').value.trim(), image_url: cover ? cover.url : '', media
     }]).select().single();
     if (error) throw new Error('تعذر حفظ المنتج: ' + error.message);
@@ -417,7 +408,6 @@ document.addEventListener('click', e => {
   const t = e.target;
   let b;
   if ((b = t.closest('[data-del]'))) return removeProduct(b.dataset.del);
-  if ((b = t.closest('.chip'))) { activeCategory = b.dataset.cat; goHome(); return renderProducts(); }
   if ((b = t.closest('[data-rm]'))) { files.splice(+b.dataset.rm, 1); return renderPrev(); }
   if ((b = t.closest('.th'))) { gIdx = +b.dataset.i; return setStage(); }
   if ((b = t.closest('[data-dir]'))) step(+b.dataset.dir);
@@ -429,7 +419,6 @@ $('detailCard').addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
 });
 $('backToCatalogBtn').onclick = () => { location.hash = 'home'; };
-$('searchInput').oninput = e => { searchQuery = e.target.value; goHome(); renderProducts(); };
 $('sortSel').onchange = e => { sortBy = e.target.value; renderProducts(); };
 window.addEventListener('hashchange', route);
 
