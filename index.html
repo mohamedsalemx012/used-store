@@ -185,7 +185,19 @@ footer{max-width:1120px;margin:0 auto;padding:8px 16px 28px}
 </dialog>
 
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+/*CC-START*/
+let createClient;
+for (const u of ['https://esm.sh/@supabase/supabase-js@2', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm']) {
+  try {
+    ({ createClient } = await Promise.race([import(u), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]));
+    break;
+  } catch (e) { console.error('تعذر تحميل المكتبة من', u, e); }
+}
+if (!createClient) createClient = () => ({
+  auth: { onAuthStateChange() {}, signInWithPassword: async () => ({ error: { message: 'offline' } }), signOut: async () => {} },
+  from: () => ({ select: () => ({ order: async () => ({ data: null, error: { message: 'تعذر تحميل مكتبة Supabase من الإنترنت. حدّث الصفحة أو جرّب شبكة أخرى.' } }) }) })
+});
+/*CC-END*/
 
 const SUPABASE_URL = 'https://otexxcekueowiflptsah.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_G4VjSzmCa1NOOhM1jCBC6g_sXc_nSOG';
@@ -408,4 +420,69 @@ $('productForm').addEventListener('submit', async e => {
       if (error) throw new Error('تعذر حفظ المنتج: ' + error.message);
       products.unshift(data);
       resetForm(); goHome(); renderProducts();
-      showStatus('تم نشر المنتج بنجا
+      showStatus('تم نشر المنتج بنجاح.');
+    }
+  } catch (err) {
+    showStatus(err.message || 'حدث خطأ أثناء النشر.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = editingId ? 'حفظ التعديلات' : 'نشر المنتج';
+  }
+});
+
+function resetForm() {
+  editingId = null; files = []; renderPrev();
+  $('productForm').reset();
+  $('panelTitle').textContent = 'إضافة منتج جديد';
+  $('publishBtn').textContent = 'نشر المنتج';
+}
+function startEdit(id) {
+  const p = products.find(x => String(x.id) === String(id));
+  if (!ownerMode || !p) return;
+  resetForm();
+  editingId = p.id;
+  $('pTitle').value = p.title || ''; $('pPrice').value = p.price || '';
+  $('pCondition').value = cond(p.condition); if (!$('pCondition').value) $('pCondition').selectedIndex = 0;
+  $('pDesc').value = p.description || '';
+  files = getMedia(p).slice(); renderPrev();
+  $('panelTitle').textContent = 'تعديل المنتج';
+  $('publishBtn').textContent = 'حفظ التعديلات';
+  $('adminPanel').classList.add('open');
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function removeProduct(id) {
+  if (!ownerMode || !confirm('هل تريد حذف هذا المنتج نهائياً؟')) return;
+  const { data, error } = await supabase.from('products').delete().eq('id', id).select();
+  if (error) return showStatus('تعذر حذف المنتج: ' + error.message);
+  if (!data || !data.length) return showStatus('لم يتم الحذف. تأكد من تسجيل الدخول وصلاحيات قاعدة البيانات.');
+  products = products.filter(p => String(p.id) !== String(id));
+  renderProducts(); route();
+  showStatus('تم حذف المنتج بنجاح.');
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  let b;
+  if ((b = t.closest('[data-edit]'))) return startEdit(b.dataset.edit);
+  if ((b = t.closest('[data-del]'))) return removeProduct(b.dataset.del);
+  if ((b = t.closest('[data-rm]'))) { files.splice(+b.dataset.rm, 1); return renderPrev(); }
+  if ((b = t.closest('.th'))) { gIdx = +b.dataset.i; return setStage(); }
+  if ((b = t.closest('[data-dir]'))) step(+b.dataset.dir);
+});
+$('detailCard').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+$('detailCard').addEventListener('touchend', e => {
+  if (!e.target.closest('#stage') || e.target.closest('video')) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+$('backToCatalogBtn').onclick = () => { location.hash = 'home'; };
+$('sortSel').onchange = e => { sortBy = e.target.value; renderProducts(); };
+window.addEventListener('hashchange', route);
+
+loadProducts();
+setTimeout(() => { if (!loaded && $('productsGrid').textContent.includes('جاري تحميل')) $('productsGrid').innerHTML = '<div class="empty">الاتصال بطيء أو متعذر، حدّث الصفحة أو جرّب شبكة أخرى.</div>'; }, 12000);
+</script>
+</body>
+</html>
