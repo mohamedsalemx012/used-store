@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#0D6E6E" />
-<title>used deals — منتجات مستعملة مختارة</title>
+<title>Used deals — منتجات مستعملة مختارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,6 +25,9 @@
   --brand-soft: #E6F3F2;
   --accent: #B45309;
   --accent-soft: #FEF3C7;
+  --star: #F59E0B;
+  --star-soft: #FFFBEB;
+  --star-border: #FDE68A;
   --deal-red: #CC0C39;
   --deal-soft: #FFF1F2;
   --deal-border: #FECDD3;
@@ -88,21 +91,19 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 900;
   color: var(--ink);
   text-decoration: none;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   user-select: none;
-  padding: 2px 10px;
+  padding: 2px 12px;
   border-radius: 999px;
   transition: transform 0.16s var(--ease);
 }
 .store-title:active { transform: scale(0.97); }
-.store-title b { color: var(--brand); font-weight: 900; }
 
 /* ---------- Owner Bar ---------- */
 .ownerbar {
@@ -187,7 +188,7 @@ header {
 }
 .status-msg.show { display: block; }
 
-/* ---------- Hero (Placed at Bottom Above Footer) ---------- */
+/* ---------- Hero (Placed Below Reviews Above Footer) ---------- */
 .hero {
   position: relative;
   overflow: hidden;
@@ -195,11 +196,11 @@ header {
   color: #fff;
   border-radius: var(--radius-lg);
   padding: 22px 18px;
-  margin-top: 28px;
+  margin-top: 22px;
   box-shadow: var(--shadow-md);
 }
 @media (min-width: 720px) {
-  .hero { padding: 26px 24px; margin-top: 32px; }
+  .hero { padding: 26px 24px; margin-top: 26px; }
 }
 .hero::before {
   content: "";
@@ -630,7 +631,6 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
 }
 .product-price.is-deal .num { color: var(--deal-red); }
 
-/* Detail Price Plate (Calm, reassuring & deal-anchored) */
 .price-plate {
   background: var(--soft-tint);
   border: 1px solid var(--border);
@@ -720,6 +720,208 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
   padding: 40px 18px;
   color: var(--ink-muted);
   grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+/* ---------- Store-wide Yellow Star Ratings & Reviews ---------- */
+.reviews-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  margin-top: 24px;
+  box-shadow: var(--shadow-sm);
+}
+@media (min-width: 720px) {
+  .reviews-section { padding: 24px; margin-top: 28px; }
+}
+.reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.reviews-title-wrap h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.reviews-title-wrap p {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.rating-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--star-soft);
+  border: 1px solid var(--star-border);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+}
+.rating-avg {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stars-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--star);
+  font-size: 1.05rem;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.stars-display .dim { color: #D4D4D8; }
+.rating-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-form-box {
+  background: var(--soft-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-top: 16px;
+}
+.star-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  direction: ltr;
+}
+.star-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #D4D4D8;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s var(--ease), color 0.14s var(--ease), background 0.14s var(--ease);
+}
+.star-btn:hover { transform: scale(1.1); background: var(--star-soft); }
+.star-btn.active { color: var(--star); }
+.star-choice-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.review-inputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .review-inputs { grid-template-columns: 220px 1fr; }
+}
+.review-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.review-feedback {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  min-height: 1.2em;
+}
+.review-feedback.err { color: var(--danger); }
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (min-width: 720px) {
+  .reviews-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+.review-card {
+  background: var(--soft-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: rise 0.3s var(--ease);
+}
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.reviewer-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.review-date {
+  font-size: 0.74rem;
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.review-comment {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  white-space: pre-line;
+  word-break: break-word;
+}
+.review-del {
+  display: none;
+  align-self: flex-start;
+  margin-top: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.owner-mode .review-del { display: inline-flex; }
+.reviews-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
@@ -1002,7 +1204,7 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
 
 <header>
   <div class="container header-inner">
-    <a href="#home" class="store-title" id="storeBrandLink">used <b>deals</b></a>
+    <a href="#home" class="store-title" id="storeBrandLink">Used deals</a>
   </div>
   <div class="ownerbar" id="ownerBar">
     <div class="container">
@@ -1088,6 +1290,8 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
       <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
     </section>
 
+    <div id="catalogReviewsSlot"></div>
+
     <section class="hero" aria-label="نبذة عن المتجر والتوصيل">
       <div class="hero-content">
         <span class="hero-eyebrow">معاينة حقيقية بالصور والفيديو</span>
@@ -1112,6 +1316,7 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
       <h2 class="sec">منتجات أخرى قد تهمك</h2>
       <div class="grid" id="related"></div>
     </div>
+    <div id="detailReviewsSlot"></div>
     <div class="buybar" id="buyBar"></div>
   </section>
 </main>
@@ -1165,12 +1370,15 @@ const COND_LABELS = {
   'used-good': 'مستعمل جيد • good',
   'used-fair': 'مقبول • fair'
 };
+const STAR_WORDS = { 1: 'مقبول', 2: 'جيد', 3: 'جيد جداً', 4: 'ممتاز', 5: 'تجربة ممتازة' };
+const REVIEWS_STORAGE_KEY = 'used_deals_store_reviews_v1';
 const cond = c => OLD_COND[c] || c || '';
 const MAX_FILES = 12;
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let products = [], loaded = false, sortBy = 'new', filterCond = 'all', searchQuery = '';
+let reviews = [], selectedRating = 5, useRemoteReviews = false;
 let ownerMode = false, files = [], editingId = null, editingBasePrice = '', curProduct = null, curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1246,6 +1454,233 @@ const SHIP = `<div class="ship">
 </div>`;
 $('shipFooter').innerHTML = SHIP;
 
+/* ---------- تقييم المتجر ككل وآراء العملاء ---------- */
+const REVIEWS_BLOCK_HTML = `<section class="reviews-section" aria-label="آراء العملاء وتقييم المتجر">
+  <div class="reviews-header">
+    <div class="reviews-title-wrap">
+      <h2>آراء العملاء</h2>
+      <p>تقييم عام لتجربة التعامل والمنتجات في Used deals</p>
+    </div>
+    <div class="rating-summary" id="ratingSummary">
+      <span class="rating-avg" id="avgRatingNum">5.0</span>
+      <div>
+        <div class="stars-display" id="avgStarsDisplay" aria-hidden="true">★★★★★</div>
+        <div class="rating-meta" id="reviewsCountText">0 تقييم</div>
+      </div>
+    </div>
+  </div>
+
+  <form class="review-form-box" id="reviewForm">
+    <div class="star-picker-row">
+      <span class="ctrl-tag">اختر تقييمك للمتجر (من 5 نجوم):</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div class="star-picker" id="starPicker" role="radiogroup" aria-label="التقييم بالنجوم من 1 إلى 5">
+          ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star-btn active" data-rate="${n}" aria-label="${n} نجوم">★</button>`).join('')}
+        </div>
+        <span class="star-choice-label" id="starChoiceLabel">${STAR_WORDS[5]}</span>
+      </div>
+    </div>
+    <div class="review-inputs">
+      <div>
+        <label for="revName">اسمك (اختياري)</label>
+        <input type="text" id="revName" maxlength="50" placeholder="مثال: أحمد محمود" />
+      </div>
+      <div>
+        <label for="revComment">اكتب رأيك في المتجر *</label>
+        <input type="text" id="revComment" maxlength="280" placeholder="اكتب تعليقك عن جودة المنتجات أو سرعة التواصل والاستلام..." required />
+      </div>
+    </div>
+    <div class="review-submit-row">
+      <span class="review-feedback" id="reviewFeedback"></span>
+      <button type="submit" class="btn btn-primary btn-sm" id="submitReviewBtn">إرسال التقييم</button>
+    </div>
+  </form>
+
+  <div class="reviews-list" id="reviewsList"></div>
+</section>`;
+
+function mountReviewsSection() {
+  const inDetail = document.body.classList.contains('in-detail');
+  const target = inDetail ? $('detailReviewsSlot') : $('catalogReviewsSlot');
+  const other = inDetail ? $('catalogReviewsSlot') : $('detailReviewsSlot');
+  if (other) other.innerHTML = '';
+  if (target && !target.querySelector('.reviews-section')) {
+    target.innerHTML = REVIEWS_BLOCK_HTML;
+    bindReviewEvents();
+  }
+  renderReviewsUI();
+}
+
+function readLocalReviews() {
+  try {
+    const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+function writeLocalReviews(list) {
+  try { localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list)); } catch {}
+}
+
+function starsRowHTML(val) {
+  const r = Math.max(1, Math.min(5, Math.round(Number(val) || 5)));
+  return [1, 2, 3, 4, 5].map(i => `<span class="${i <= r ? '' : 'dim'}">★</span>`).join('');
+}
+
+function formatReviewDate(iso) {
+  try {
+    const d = iso ? new Date(iso) : new Date();
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' });
+  } catch { return ''; }
+}
+
+function renderReviewsUI() {
+  const avgEl = $('avgRatingNum'), starsEl = $('avgStarsDisplay'), countEl = $('reviewsCountText'), listEl = $('reviewsList');
+  if (!avgEl || !starsEl || !countEl || !listEl) return;
+
+  const total = reviews.length;
+  const avg = total ? (reviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0) / total) : 5.0;
+  avgEl.textContent = avg.toFixed(1);
+  starsEl.innerHTML = starsRowHTML(avg);
+  countEl.textContent = total ? `${total} ${total === 1 ? 'تقييم' : 'تقييمات'}` : 'لا توجد تقييمات بعد';
+
+  if (!total) {
+    listEl.innerHTML = '<div class="reviews-empty">كن أول من يقيّم تجربة التعامل مع Used deals بالنجوم والكتابة.</div>';
+    return;
+  }
+
+  listEl.innerHTML = reviews.map(item => `
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="reviewer-name">${esc(item.author || 'عميل')}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="stars-display" style="font-size:0.95rem" aria-label="${esc(item.rating)} من 5 نجوم">${starsRowHTML(item.rating)}</span>
+          <span class="review-date">${esc(formatReviewDate(item.created_at))}</span>
+        </div>
+      </div>
+      <p class="review-comment">${esc(item.comment)}</p>
+      <button type="button" class="review-del" data-del-rev="${esc(item.id)}">حذف التقييم</button>
+    </article>
+  `).join('');
+}
+
+function updateStarPickerUI(rate) {
+  selectedRating = rate;
+  document.querySelectorAll('#starPicker .star-btn').forEach(btn => {
+    const n = Number(btn.dataset.rate);
+    btn.classList.toggle('active', n <= rate);
+  });
+  const lbl = $('starChoiceLabel');
+  if (lbl) lbl.textContent = STAR_WORDS[rate] || '';
+}
+
+async function loadReviews() {
+  const localList = readLocalReviews();
+  reviews = localList;
+  renderReviewsUI();
+  try {
+    const { data, error } = await supabase.from('store_reviews').select('*').order('created_at', { ascending: false });
+    if (!error && Array.isArray(data)) {
+      useRemoteReviews = true;
+      reviews = data;
+      renderReviewsUI();
+    }
+  } catch {
+    useRemoteReviews = false;
+  }
+}
+
+function bindReviewEvents() {
+  const picker = $('starPicker');
+  if (picker && !picker.dataset.bound) {
+    picker.dataset.bound = '1';
+    picker.addEventListener('click', e => {
+      const btn = e.target.closest('[data-rate]');
+      if (!btn) return;
+      updateStarPickerUI(Number(btn.dataset.rate));
+    });
+  }
+
+  const form = $('reviewForm');
+  if (form && !form.dataset.bound) {
+    form.dataset.bound = '1';
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fb = $('reviewFeedback');
+      const nameInput = $('revName');
+      const commentInput = $('revComment');
+      const submitBtn = $('submitReviewBtn');
+      const author = (nameInput.value || '').trim() || 'عميل';
+      const comment = (commentInput.value || '').trim();
+
+      if (!comment) {
+        if (fb) { fb.className = 'review-feedback err'; fb.textContent = 'من فضلك اكتب تعليقك قبل الإرسال.'; }
+        commentInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      if (fb) { fb.className = 'review-feedback'; fb.textContent = 'جاري حفظ التقييم...'; }
+
+      const newEntry = {
+        id: 'rev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        author,
+        rating: selectedRating,
+        comment,
+        created_at: new Date().toISOString()
+      };
+
+      try {
+        if (useRemoteReviews) {
+          const { data, error } = await supabase.from('store_reviews').insert([{
+            author: newEntry.author,
+            rating: newEntry.rating,
+            comment: newEntry.comment,
+            created_at: newEntry.created_at
+          }]).select().single();
+          if (!error && data) {
+            reviews = [data, ...reviews];
+          } else {
+            reviews = [newEntry, ...reviews];
+            writeLocalReviews(reviews);
+          }
+        } else {
+          reviews = [newEntry, ...reviews];
+          writeLocalReviews(reviews);
+        }
+
+        commentInput.value = '';
+        nameInput.value = '';
+        updateStarPickerUI(5);
+        renderReviewsUI();
+        if (fb) { fb.className = 'review-feedback'; fb.textContent = 'شكراً لك، تم نشر تقييمك بنجاح.'; }
+      } catch {
+        reviews = [newEntry, ...reviews];
+        writeLocalReviews(reviews);
+        commentInput.value = '';
+        nameInput.value = '';
+        updateStarPickerUI(5);
+        renderReviewsUI();
+        if (fb) { fb.className = 'review-feedback'; fb.textContent = 'تم حفظ تقييمك بنجاح.'; }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+}
+
+async function removeReview(id) {
+  if (!ownerMode) return;
+  reviews = reviews.filter(r => String(r.id) !== String(id));
+  writeLocalReviews(reviews);
+  if (useRemoteReviews) {
+    try { await supabase.from('store_reviews').delete().eq('id', id); } catch {}
+  }
+  renderReviewsUI();
+  showStatus('تم حذف التقييم.');
+}
+
 function showStatus(msg) {
   $('statusMsg').textContent = msg;
   $('statusMsg').className = 'status-msg show';
@@ -1317,7 +1752,7 @@ const step = d => { if (curMedia.length < 2) return; gIdx = (gIdx + d + curMedia
 function showDetail(p, opts = {}) {
   curProduct = p;
   curMedia = getMedia(p); gIdx = 0;
-  document.title = `${p.title} | used deals`;
+  document.title = `${p.title} | Used deals`;
   document.body.classList.add('in-detail');
   const pct = discPct(p);
   const thumbs = curMedia.length > 1 ? `<div class="thumbs">${curMedia.map((x, i) => `<button type="button" class="th" data-i="${i}" aria-label="وسائط ${i + 1}">${
@@ -1348,6 +1783,7 @@ function showDetail(p, opts = {}) {
   } else {
     detailEl.classList.add('active');
   }
+  mountReviewsSection();
 }
 
 function route() {
@@ -1356,7 +1792,7 @@ function route() {
   const p = m && products.find(x => String(x.id) === decodeURIComponent(m[1]));
   if (p) return showDetail(p);
   curProduct = null;
-  document.title = 'used deals — منتجات مستعملة مختارة';
+  document.title = 'Used deals — منتجات مستعملة مختارة';
   document.body.classList.remove('in-detail');
   $('detailCard').innerHTML = '';
   $('productDetailView').classList.remove('active');
@@ -1365,6 +1801,7 @@ function route() {
   catEl.style.animation = 'none';
   void catEl.offsetWidth;
   catEl.style.animation = '';
+  mountReviewsSection();
 }
 
 /* ---------- دخول المالك ---------- */
@@ -1394,7 +1831,7 @@ $('toggleAdminBtn').onclick = () => {
 };
 $('lockAdminBtn').onclick = () => { resetForm(); $('adminPanel').classList.remove('open'); };
 
-// الدخول مخفي عن الزوار: اضغط على الشعار 5 مرات، أو افتح الموقع بإضافة #admin للرابط
+// الدخول مخفي عن الزوار: اضغط على العنوان 5 مرات، أو افتح الموقع بإضافة #admin للرابط
 $('storeBrandLink').addEventListener('click', e => {
   e.preventDefault();
   location.hash = 'home';
@@ -1585,6 +2022,7 @@ document.addEventListener('click', e => {
   let b;
   if ((b = t.closest('[data-edit]'))) return startEdit(b.dataset.edit);
   if ((b = t.closest('[data-del]'))) return removeProduct(b.dataset.del);
+  if ((b = t.closest('[data-del-rev]'))) return removeReview(b.dataset.delRev);
   if ((b = t.closest('[data-rm]'))) { files.splice(+b.dataset.rm, 1); return renderPrev(); }
   if ((b = t.closest('[data-dir]'))) return step(+b.dataset.dir);
   if ((b = t.closest('[data-i]'))) { gIdx = +b.dataset.i; return setStage(); }
@@ -1625,6 +2063,8 @@ document.addEventListener('keydown', e => {
 });
 
 window.addEventListener('hashchange', route);
+mountReviewsSection();
+loadReviews();
 loadProducts();
 </script>
 </body>
