@@ -1528,8 +1528,9 @@ function renderReviewsUI() {
   if (!avgEl || !starsEl || !countEl || !listEl) return;
 
   const total = reviews.length;
-  const avg = total ? (reviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0) / total) : 5.0;
-  avgEl.textContent = '4.1';
+
+  const avg = total ? (reviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0) / total) : 4.1;
+avgEl.textContent = avg.toFixed(1);
   starsEl.innerHTML = starsRowHTML(avg);
   countEl.textContent = total ? `${total} ${total === 1 ? 'تقييم' : 'تقييمات'}` : 'لا توجد تقييمات بعد';
 
