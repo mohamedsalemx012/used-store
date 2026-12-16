@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#0F766E" />
 <title>used deals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F6F9;--surface:#FFFFFF;--ink:#1E293B;--ink-muted:#475569;--border:#E2E8F0;--soft-tint:#F8FAFC;--brand:#0F766E;--wa:#16A34A}
+:root{--bg:#F4F6F9;--surface:#FFFFFF;--ink:#1E293B;--ink-muted:#475569;--border:#E2E8F0;--soft-tint:#F8FAFC;--brand:#0F766E;--wa:#16A34A;--pad:16px;--ease:cubic-bezier(.16,1,.3,1)}
+@media(max-width:480px){:root{--pad:12px}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:clip;-webkit-text-size-adjust:100%}
-.container{max-width:1120px;margin:0 auto;padding:0 16px}
+.container{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
 header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
 .header-inner{display:flex;align-items:center;justify-content:center;padding:12px 0}
 .store-title{font-size:1.6rem;font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap;user-select:none}
@@ -98,17 +101,54 @@ dialog h2{font-size:1.1rem;margin-bottom:12px}
 .detail-desc-label{font-size:.85rem;font-weight:800;margin-bottom:4px}
 .detail-desc{font-size:.95rem;color:var(--ink-muted);white-space:pre-line}
 .sec{font-size:1.1rem;font-weight:800;margin:6px 0 12px}
-.buybar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));margin:20px -16px 0}
+.buybar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-top:1px solid var(--border);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));margin:20px calc(var(--pad)*-1) 0;animation:up .45s var(--ease) .1s both}
 .buybar small{display:block;color:var(--ink-muted);font-size:.75rem;font-weight:700;line-height:1.2}
 .buybar .price .num{font-size:1.5rem}
 .buybar>*{flex:1;text-align:center}
 .in-detail footer{display:none}
-footer{max-width:1120px;margin:0 auto;padding:8px 16px 28px}
+footer{max-width:1120px;margin:0 auto;padding:8px var(--pad) 28px}
 .ship{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:.9rem;line-height:1.8}
 .ship h4{font-size:.9rem;font-weight:800;margin-top:10px}
 .ship p{color:var(--ink-muted);font-weight:600}
 .ship .pay{color:var(--ink);font-weight:800;margin-top:10px}
 .ship .warn{color:#B91C1C;font-weight:800;margin-top:10px}
+html{color-scheme:light}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+::selection{background:#B7E4DD}
+a,button{-webkit-tap-highlight-color:transparent}
+.price .num{font-variant-numeric:tabular-nums}
+.header-inner{padding:10px 0}
+.store-title{font-size:1.45rem}
+.hero{padding:16px 18px;margin-top:12px}
+.hero h1{font-size:1.2rem;line-height:1.4}
+.hero p{font-size:.85rem}
+.toolbar{flex-direction:column;align-items:stretch;gap:8px}
+.toolbar>span{order:2;font-size:.82rem}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg button:active,.btn:active{transform:scale(.97)}
+@media(min-width:720px){.toolbar{flex-direction:row;align-items:center}.toolbar>span{order:0}.seg button{flex:none;padding:0 18px;min-height:40px}}
+.grid{gap:10px}
+@media(min-width:720px){.grid{gap:16px}}
+.product-card{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
+.product-card:hover{box-shadow:none}
+.thumb{overflow:hidden}
+.thumb img,.thumb video{transition:transform .6s var(--ease)}
+@media(hover:hover){.product-card:hover .thumb img,.product-card:hover .thumb video{transform:scale(1.05)}}
+.badge.off{top:auto;bottom:8px;inset-inline-start:8px;background:#B91C1C}
+.product-title{font-size:.92rem}
+@media(max-width:480px){.price .num{font-size:1.3rem}.detail-price .num{font-size:1.8rem}.detail-title{font-size:1.15rem}}
+.stage{max-height:62vh}
+.stage img,.stage video{animation:fade .3s ease-out}
+.arrow{width:44px;height:44px}
+.product-detail-view.active,.catalog-view{animation:fade .3s ease-out}
+.sk{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(100deg,#E9EEF3 30%,#F6F8FA 50%,#E9EEF3 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes shimmer{to{background-position:-300% 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -159,9 +199,9 @@ footer{max-width:1120px;margin:0 auto;padding:8px 16px 28px}
     </section>
     <div class="toolbar">
       <span id="resCount"></span>
-      <select id="sortSel"><option value="new">الأحدث</option><option value="low">الأقل سعراً</option><option value="high">الأعلى سعراً</option></select>
+      <div class="seg" id="sortSeg"><button type="button" class="on" data-sort="new">الأحدث</button><button type="button" data-sort="low">الأقل سعراً</button><button type="button" data-sort="high">الأعلى سعراً</button></div>
     </div>
-    <section class="grid" id="productsGrid"><div class="empty">جاري تحميل المنتجات...</div></section>
+    <section class="grid" id="productsGrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></section>
   </div>
 
   <section class="product-detail-view" id="productDetailView">
@@ -228,6 +268,7 @@ const fmtNum = s => {
   return /^\d+(\.\d+)?$/.test(n) ? Number(n).toLocaleString('en-US') : null;
 };
 const priceText = p => { const n = fmtNum(p.price); return n ? `${n} جنيه` : String(p.price || ''); };
+const discPct = p => { const o = priceNum(p.old_price), n = priceNum(p.price); return o > n && n > 0 ? Math.round((1 - n / o) * 100) : 0; };
 const priceHTML = (p, cls) => {
   const n = fmtNum(p.price), o = fmtNum(p.old_price);
   const showOld = n && o && priceNum(p.old_price) > priceNum(p.price);
@@ -259,14 +300,14 @@ async function loadProducts() {
   route();
 }
 
-function cardHTML(p) {
+function cardHTML(p, i) {
   const m = getMedia(p), c = m.find(x => x.type === 'image') || m[0], hasVid = m.some(x => x.type === 'video');
   const cover = !c ? '<div class="noimg">لا توجد صورة</div>'
     : c.type === 'video' ? `<video src="${esc(c.url)}#t=0.1" preload="metadata" muted playsinline></video>`
-    : `<img src="${esc(c.url)}" alt="${esc(p.title)}" loading="lazy" />`;
-  return `<article class="product-card">
+    : `<img src="${esc(c.url)}" alt="${esc(p.title)}" loading="lazy" decoding="async" />`;
+  return `<article class="product-card" style="--i:${Math.min(i || 0, 8)}">
     <a class="card-link" href="#p-${esc(p.id)}">
-      <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(cond(p.condition))}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}</div>
+      <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(cond(p.condition))}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}${discPct(p) ? `<span class="badge off">-${discPct(p)}%</span>` : ''}</div>
       <div class="product-body"><h3 class="product-title">${esc(p.title)}</h3>${priceHTML(p, 'product-price')}</div>
     </a>
     <div class="owner-controls"><button type="button" class="btn btn-primary btn-sm" data-edit="${esc(p.id)}">تعديل</button><button type="button" class="btn btn-secondary btn-sm" data-del="${esc(p.id)}">تم البيع / حذف</button></div>
@@ -373,7 +414,19 @@ function renderPrev() {
 $('pickBtn').onclick = () => $('pFiles').click();
 $('pFiles').onchange = e => { files = files.concat([...e.target.files]).slice(0, MAX_FILES); e.target.value = ''; renderPrev(); };
 
+async function compressImage(f) {
+  if (!f.type.startsWith('image/') || /gif|svg/.test(f.type)) return f;
+  try {
+    const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', .82));
+    return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f;
+  } catch { return f; }
+}
 async function uploadFile(f) {
+  f = await compressImage(f);
   const ext = (f.name.split('.').pop() || 'bin').toLowerCase();
   const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(name, f, { cacheControl: '3600', upsert: false, contentType: f.type });
@@ -478,11 +531,17 @@ $('detailCard').addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
 });
 $('backToCatalogBtn').onclick = () => { location.hash = 'home'; };
-$('sortSel').onchange = e => { sortBy = e.target.value; renderProducts(); };
+$('sortSeg').onclick = e => {
+  const b = e.target.closest('[data-sort]');
+  if (!b) return;
+  sortBy = b.dataset.sort;
+  document.querySelectorAll('#sortSeg button').forEach(x => x.classList.toggle('on', x === b));
+  renderProducts();
+};
 window.addEventListener('hashchange', route);
 
 loadProducts();
-setTimeout(() => { if (!loaded && $('productsGrid').textContent.includes('جاري تحميل')) $('productsGrid').innerHTML = '<div class="empty">الاتصال بطيء أو متعذر، حدّث الصفحة أو جرّب شبكة أخرى.</div>'; }, 12000);
+setTimeout(() => { if (!loaded && $('productsGrid').querySelector('.sk')) $('productsGrid').innerHTML = '<div class="empty">الاتصال بطيء أو متعذر، حدّث الصفحة أو جرّب شبكة أخرى.</div>'; }, 12000);
 </script>
 </body>
 </html>
