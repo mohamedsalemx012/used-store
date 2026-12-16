@@ -25,6 +25,9 @@
   --brand-soft: #E6F3F2;
   --accent: #B45309;
   --accent-soft: #FEF3C7;
+  --deal-red: #CC0C39;
+  --deal-soft: #FFF1F2;
+  --deal-border: #FECDD3;
   --danger: #B91C1C;
   --danger-soft: #FEE2E2;
   --wa: #16A34A;
@@ -64,7 +67,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .container { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad); }
 
-/* ---------- Header ---------- */
+/* ---------- Centered Header ---------- */
 header {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
@@ -77,60 +80,29 @@ header {
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 11px 0;
-  gap: 10px;
+  justify-content: center;
+  min-height: 58px;
+  padding: 10px 0;
 }
 .store-title {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  gap: 8px;
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   font-weight: 900;
   color: var(--ink);
   text-decoration: none;
   letter-spacing: -0.02em;
   white-space: nowrap;
   user-select: none;
-}
-@media (min-width: 720px) {
-  .store-title { font-size: 1.6rem; }
-}
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: var(--brand);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.98rem;
-  font-weight: 900;
-  box-shadow: 0 4px 10px rgba(13, 110, 110, 0.22);
-}
-.store-title b { color: var(--brand); font-weight: 900; }
-.header-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  background: var(--soft-tint);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
+  padding: 2px 10px;
   border-radius: 999px;
-  white-space: nowrap;
+  transition: transform 0.16s var(--ease);
 }
-.header-pill .dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--wa);
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
-}
+.store-title:active { transform: scale(0.97); }
+.store-title b { color: var(--brand); font-weight: 900; }
 
 /* ---------- Owner Bar ---------- */
 .ownerbar {
@@ -303,6 +275,7 @@ header {
   .full-width { grid-column: 1 / -1; }
 }
 label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+.field-hint { font-size: 0.76rem; color: var(--ink-subtle); font-weight: 500; margin-top: 4px; }
 input, textarea, select {
   width: 100%;
   padding: 10px 13px;
@@ -440,9 +413,21 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
   border-radius: 999px;
   background: var(--surface);
 }
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ctrl-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
 .seg {
   display: flex;
-  width: 100%;
+  flex: 1;
   background: var(--bg-elevated);
   padding: 3px;
   border-radius: 999px;
@@ -450,7 +435,7 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
   gap: 3px;
 }
 @media (min-width: 720px) {
-  .seg { display: inline-flex; width: auto; }
+  .seg { display: inline-flex; flex: none; }
 }
 .seg button {
   flex: 1;
@@ -472,6 +457,11 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-sm);
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .filter-pills {
   display: flex;
@@ -578,7 +568,7 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
 }
 .badge.cond { inset-inline-start: 8px; background: var(--brand); }
 .badge.cnt { inset-inline-end: 8px; }
-.badge.off { top: auto; bottom: 8px; inset-inline-start: 8px; background: var(--danger); }
+.badge.off { top: auto; bottom: 8px; inset-inline-start: 8px; background: var(--deal-red); }
 
 .product-body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
 @media (min-width: 720px) {
@@ -599,6 +589,7 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
   .product-title { font-size: 0.96rem; }
 }
 
+/* ---------- Price & Amazon-style Deal Psychology ---------- */
 .price {
   display: inline-flex;
   flex-wrap: wrap;
@@ -610,33 +601,110 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
 .price .num {
   font-family: var(--font-display);
   font-size: 1.24rem;
-  line-height: 1.15;
+  line-height: 1.12;
   font-variant-numeric: tabular-nums;
 }
 @media (min-width: 720px) {
   .price .num { font-size: 1.42rem; }
 }
-.price .cur { font-size: 0.74rem; font-weight: 700; color: var(--brand); }
+.price .cur { font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); }
 .price .old {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-subtle);
   text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
   font-variant-numeric: tabular-nums;
-  margin-inline-start: 2px;
+  margin-inline-start: 4px;
 }
-.detail-price .old { font-size: 1.1rem; }
 .product-price {
   align-self: flex-start;
   margin-top: auto;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 8px;
   background: var(--brand-soft);
 }
-.detail-price .num { font-size: 1.8rem; }
+.product-price.is-deal {
+  background: var(--deal-soft);
+  border: 1px solid var(--deal-border);
+}
+.product-price.is-deal .num { color: var(--deal-red); }
+
+/* Detail Price Plate (Calm, reassuring & deal-anchored) */
+.price-plate {
+  background: var(--soft-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.price-plate.is-deal {
+  background: linear-gradient(180deg, #FFF8F8 0%, #FFFFFF 100%);
+  border-color: var(--deal-border);
+}
+.deal-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.amazon-pct {
+  display: inline-flex;
+  align-items: center;
+  background: var(--deal-red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.amazon-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--deal-red);
+}
+.detail-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.detail-price .num {
+  font-size: 1.9rem;
+  color: var(--brand-dark);
+}
+.price-plate.is-deal .detail-price .num {
+  color: var(--deal-red);
+}
+.detail-price .cur {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.detail-price .old {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  margin-inline-start: 4px;
+}
+.save-caption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  font-variant-numeric: tabular-nums;
+}
+.price-plate.is-deal .save-caption {
+  color: #9F1239;
+}
 .detail-title { font-size: 1.18rem; }
 @media (min-width: 720px) {
-  .detail-price .num { font-size: 2.15rem; }
+  .detail-price .num { font-size: 2.2rem; }
   .detail-title { font-size: 1.45rem; }
 }
 
@@ -771,18 +839,12 @@ dialog h2 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 8
   padding: 4px 11px;
   border-radius: 999px;
 }
-.meta-tag.save {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: rgba(185, 28, 28, 0.18);
-}
 .detail-title {
   font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.35;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
-.detail-price { display: flex; margin-bottom: 14px; }
 .detail-desc-box {
   background: var(--soft-tint);
   border: 1px solid var(--border);
@@ -940,11 +1002,7 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
 
 <header>
   <div class="container header-inner">
-    <a href="#home" class="store-title" id="storeBrandLink">
-      <span class="brand-mark" aria-hidden="true">U</span>
-      <span>used <b>deals</b></span>
-    </a>
-    <span class="header-pill"><span class="dot" aria-hidden="true"></span>فلمنج • شحن متاح</span>
+    <a href="#home" class="store-title" id="storeBrandLink">used <b>deals</b></a>
   </div>
   <div class="ownerbar" id="ownerBar">
     <div class="container">
@@ -977,6 +1035,7 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
         <div>
           <label for="pOldPrice">السعر قبل الخصم (اختياري)</label>
           <input type="text" id="pOldPrice" placeholder="مثال: 1100" />
+          <div class="field-hint">عند التعديل: خفض السعر يفعّل الخصم تلقائياً، ورفع السعر يجعله سعراً أصلياً عادياً.</div>
         </div>
         <div class="full-width">
           <label>صور وفيديوهات المنتج (أول ملف هو الغلاف)</label>
@@ -1008,14 +1067,20 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
           <div class="search-box">
             <input type="search" id="searchInput" placeholder="ابحث عن منتج أو تفصيل..." aria-label="بحث في المنتجات" />
           </div>
-          <div class="seg" id="sortSeg" role="group" aria-label="ترتيب المنتجات">
-            <button type="button" class="on" data-sort="new">الأحدث</button>
-            <button type="button" data-sort="low">الأقل سعراً</button>
-            <button type="button" data-sort="high">الأعلى سعراً</button>
+          <div class="sort-group">
+            <span class="ctrl-tag">ترتيب حسب:</span>
+            <div class="seg" id="sortSeg" role="group" aria-label="ترتيب المنتجات">
+              <button type="button" class="on" data-sort="new">الأحدث</button>
+              <button type="button" data-sort="low">الأقل سعراً</button>
+              <button type="button" data-sort="high">الأعلى سعراً</button>
+            </div>
           </div>
         </div>
       </div>
-      <div class="filter-pills" id="condFilter" role="group" aria-label="تصفية حسب الحالة"></div>
+      <div class="filter-row">
+        <span class="ctrl-tag">فلتر الحالة:</span>
+        <div class="filter-pills" id="condFilter" role="group" aria-label="تصفية حسب الحالة"></div>
+      </div>
     </div>
 
     <section class="grid" id="productsGrid">
@@ -1094,7 +1159,7 @@ const WHATSAPP_PHONE = '201557270937';
 const CONDITIONS = ['new', 'used like new', 'used-good', 'used-fair'];
 const OLD_COND = { 'كسر زيرو': 'new', 'ممتازة': 'used like new', 'جيدة جداً': 'used-good', 'مقبولة': 'used-fair' };
 const COND_LABELS = {
-  'all': 'فلتر: الكل',
+  'all': 'الكل',
   'new': 'جديد • new',
   'used like new': 'كسر زيرو • like new',
   'used-good': 'مستعمل جيد • good',
@@ -1106,7 +1171,7 @@ const MAX_FILES = 12;
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let products = [], loaded = false, sortBy = 'new', filterCond = 'all', searchQuery = '';
-let ownerMode = false, files = [], editingId = null, curProduct = null, curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
+let ownerMode = false, files = [], editingId = null, editingBasePrice = '', curProduct = null, curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const getMedia = p => Array.isArray(p.media) && p.media.length ? p.media : (p.image_url ? [{ url: p.image_url, type: 'image' }] : []);
@@ -1123,12 +1188,48 @@ const fmtNum = s => {
   const n = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ج\.?\s?م\.?|جنيه|جنية|egp|le/gi, '').replace(/[٬,،\s]/g, '');
   return /^\d+(\.\d+)?$/.test(n) ? Number(n).toLocaleString('en-US') : null;
 };
-const priceText = p => { const n = fmtNum(p.price); return n ? `${n} جنيه` : String(p.price || ''); };
-const discPct = p => { const o = priceNum(p.old_price), n = priceNum(p.price); return o > n && n > 0 ? Math.round((1 - n / o) * 100) : 0; };
-const priceHTML = (p, cls) => {
+const priceText = p => { const n = fmtNum(p.price); return n ? `${n} ج.م` : String(p.price || ''); };
+const hasDeal = p => {
+  const o = priceNum(p.old_price), n = priceNum(p.price);
+  return o > n && n > 0;
+};
+const discPct = p => {
+  if (!hasDeal(p)) return 0;
+  return Math.round((1 - priceNum(p.price) / priceNum(p.old_price)) * 100);
+};
+const saveAmtFormatted = p => {
+  if (!hasDeal(p)) return '';
+  const diff = priceNum(p.old_price) - priceNum(p.price);
+  return diff > 0 ? Number(diff.toFixed(2)).toLocaleString('en-US') : '';
+};
+
+const cardPriceHTML = p => {
   const n = fmtNum(p.price), o = fmtNum(p.old_price);
-  const showOld = n && o && priceNum(p.old_price) > priceNum(p.price);
-  return `<div class="${cls} price">${n ? `<span class="num">${n}</span><span class="cur">ج.م</span>` : `<span class="num" style="font-size:1.05rem">${esc(p.price)}</span>`}${showOld ? `<s class="old">${o}</s>` : ''}</div>`;
+  const deal = hasDeal(p);
+  return `<div class="product-price price${deal ? ' is-deal' : ''}">${
+    n ? `<span class="num">${n}</span><span class="cur">ج.م</span>` : `<span class="num" style="font-size:1.05rem">${esc(p.price)}</span>`
+  }${deal && o ? `<s class="old">${o}</s>` : ''}</div>`;
+};
+
+const detailPricePlateHTML = p => {
+  const n = fmtNum(p.price), o = fmtNum(p.old_price);
+  const deal = hasDeal(p), pct = discPct(p), saved = saveAmtFormatted(p);
+  return `<div class="price-plate${deal ? ' is-deal' : ''}">
+    ${deal ? `<div class="deal-top-row">${pct ? `<span class="amazon-pct">خصم -${pct}%</span>` : ''}<span class="amazon-label">سعر مخفّض مميز</span></div>` : ''}
+    <div class="detail-price price">
+      ${n ? `<span class="num">${n}</span><span class="cur">ج.م</span>` : `<span class="num" style="font-size:1.25rem">${esc(p.price)}</span>`}
+      ${deal && o ? `<s class="old">كان ${o} ج.م</s>` : ''}
+    </div>
+    ${deal && saved ? `<div class="save-caption">توفّر ${saved} ج.م مقارنة بالسعر السابق</div>` : ''}
+  </div>`;
+};
+
+const buybarPriceHTML = p => {
+  const n = fmtNum(p.price), o = fmtNum(p.old_price);
+  const deal = hasDeal(p);
+  return `<div class="price${deal ? ' is-deal' : ''}">${
+    n ? `<span class="num">${n}</span><span class="cur">ج.م</span>` : `<span class="num" style="font-size:1.1rem">${esc(p.price)}</span>`
+  }${deal && o ? `<s class="old">${o}</s>` : ''}</div>`;
 };
 
 const SHIP = `<div class="ship">
@@ -1149,7 +1250,7 @@ function showStatus(msg) {
   $('statusMsg').textContent = msg;
   $('statusMsg').className = 'status-msg show';
   clearTimeout(showStatus.t);
-  showStatus.t = setTimeout(() => $('statusMsg').className = 'status-msg', 5000);
+  showStatus.t = setTimeout(() => $('statusMsg').className = 'status-msg', 5500);
 }
 
 $('pCondition').innerHTML = CONDITIONS.map(c => `<option value="${c}">${c}</option>`).join('');
@@ -1180,7 +1281,7 @@ function cardHTML(p, i) {
   return `<article class="product-card" style="--i:${Math.min(i || 0, 8)}">
     <a class="card-link" href="#p-${esc(p.id)}">
       <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(cond(p.condition))}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}${pct ? `<span class="badge off">-${pct}%</span>` : ''}</div>
-      <div class="product-body"><h3 class="product-title">${esc(p.title)}</h3>${priceHTML(p, 'product-price')}</div>
+      <div class="product-body"><h3 class="product-title">${esc(p.title)}</h3>${cardPriceHTML(p)}</div>
     </a>
     <div class="owner-controls"><button type="button" class="btn btn-primary btn-sm" data-edit="${esc(p.id)}">تعديل</button><button type="button" class="btn btn-secondary btn-sm" data-del="${esc(p.id)}">تم البيع / حذف</button></div>
   </article>`;
@@ -1199,7 +1300,7 @@ function renderProducts() {
   }
   if (sortBy !== 'new') list.sort((a, b) => sortBy === 'low' ? priceNum(a.price) - priceNum(b.price) : priceNum(b.price) - priceNum(a.price));
   $('resCount').textContent = `${list.length} منتج متاح`;
-  $('productsGrid').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">لا توجد منتجات مطابقة للبحث أو التصفية الحالية.</div>';
+  $('productsGrid').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">لا توجد منتجات مطابقة للبحث أو الفلتر الحالي.</div>';
 }
 
 /* ---------- صفحة المنتج ---------- */
@@ -1213,7 +1314,7 @@ function setStage() {
 }
 const step = d => { if (curMedia.length < 2) return; gIdx = (gIdx + d + curMedia.length) % curMedia.length; setStage(); };
 
-function showDetail(p) {
+function showDetail(p, opts = {}) {
   curProduct = p;
   curMedia = getMedia(p); gIdx = 0;
   document.title = `${p.title} | used deals`;
@@ -1225,24 +1326,28 @@ function showDetail(p) {
     <div>
       <div class="detail-meta">
         <span class="meta-tag">الحالة: ${esc(cond(p.condition) || 'غير محددة')}</span>
-        ${pct ? `<span class="meta-tag save">خصم ${pct}%</span>` : ''}
+        ${pct ? `<span class="meta-tag" style="background:var(--deal-soft);color:var(--deal-red);border-color:var(--deal-border)">خصم -${pct}%</span>` : ''}
       </div>
       <h1 class="detail-title">${esc(p.title)}</h1>
-      ${priceHTML(p, 'detail-price')}
+      ${detailPricePlateHTML(p)}
       <div class="detail-desc-box"><div class="detail-desc-label">تفاصيل المنتج</div><p class="detail-desc">${esc((p.description || '').trim() || 'لا توجد تفاصيل إضافية مضافة لهذا المنتج.')}</p></div>
       ${SHIP}
     </div>`;
-  $('buyBar').innerHTML = `<div><small>السعر النهائي</small>${priceHTML(p, '')}</div><a class="btn btn-wa" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`;
+  $('buyBar').innerHTML = `<div><small>${hasDeal(p) ? 'السعر بعد الخصم' : 'السعر'}</small>${buybarPriceHTML(p)}</div><a class="btn btn-wa" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`;
   const rel = products.filter(x => x.id !== p.id).slice(0, 4);
   $('relatedWrap').hidden = !rel.length;
   $('related').innerHTML = rel.map(cardHTML).join('');
   setStage();
   $('catalogView').classList.add('hidden');
   const detailEl = $('productDetailView');
-  detailEl.classList.remove('active');
-  void detailEl.offsetWidth;
-  detailEl.classList.add('active');
-  scrollTo({ top: 0, behavior: 'instant' });
+  if (!opts.preserveScroll) {
+    detailEl.classList.remove('active');
+    void detailEl.offsetWidth;
+    detailEl.classList.add('active');
+    scrollTo({ top: 0, behavior: 'instant' });
+  } else {
+    detailEl.classList.add('active');
+  }
 }
 
 function route() {
@@ -1341,40 +1446,76 @@ $('productForm').addEventListener('submit', async e => {
     }
     const url = $('pImageUrl').value.trim();
     if (url) media.push({ url, type: 'image' });
-    btn.textContent = 'جاري النشر...';
-    const cover = media.find(m => m.type === 'image');
-    const manualOld = $('pOldPrice').value.trim();
-    const row = {
-      title: $('pTitle').value.trim(),
-      price: $('pPrice').value.trim(),
-      old_price: manualOld || null,
-      category: 'عام',
-      condition: $('pCondition').value,
-      description: $('pDesc').value.trim(),
-      image_url: cover ? cover.url : '',
-      media
-    };
+    btn.textContent = editingId ? 'جاري حفظ التعديلات...' : 'جاري النشر...';
+
+    const cover = media.find(m => m.type === 'image') || media[0];
+    const titleVal = $('pTitle').value.trim();
+    const priceVal = $('pPrice').value.trim();
+    const manualOldVal = $('pOldPrice').value.trim();
+    const condVal = $('pCondition').value;
+    const descVal = $('pDesc').value.trim();
+
     if (editingId) {
       const cur = products.find(x => String(x.id) === String(editingId));
-      if (!manualOld) {
-        const a = priceNum(cur.price), b = priceNum(row.price);
-        let old = cur.old_price || null;
-        if (a > 0 && b > 0) old = b < a ? cur.price : b > a ? null : old;
-        else if (row.price !== cur.price) old = null;
-        row.old_price = old;
+      const prevPriceStr = editingBasePrice || (cur ? cur.price : '');
+      const prevNum = priceNum(prevPriceStr);
+      const nextNum = priceNum(priceVal);
+      const manualOldNum = priceNum(manualOldVal);
+
+      let resolvedOldPrice = null;
+      if (manualOldVal && manualOldNum > nextNum && nextNum > 0) {
+        resolvedOldPrice = manualOldVal;
+      } else if (!manualOldVal && prevNum > 0 && nextNum > 0) {
+        if (nextNum < prevNum) {
+          resolvedOldPrice = prevPriceStr;
+        } else if (nextNum > prevNum) {
+          resolvedOldPrice = null;
+        } else {
+          resolvedOldPrice = priceNum(cur?.old_price) > nextNum ? cur.old_price : null;
+        }
+      } else if (!manualOldVal && priceVal === prevPriceStr && priceNum(cur?.old_price) > nextNum && nextNum > 0) {
+        resolvedOldPrice = cur.old_price;
       }
-      const { data, error } = await supabase.from('products').update(row).eq('id', editingId).select();
+
+      const row = {
+        title: titleVal,
+        price: priceVal,
+        old_price: resolvedOldPrice,
+        category: 'عام',
+        condition: condVal,
+        description: descVal,
+        image_url: cover ? cover.url : '',
+        media
+      };
+
+      const { data, error } = await supabase.from('products').update(row).eq('id', editingId).select().single();
       if (error) throw new Error('تعذر حفظ التعديلات: ' + error.message);
-      if (!data.length) throw new Error('لم يتم الحفظ. تأكد من تسجيل الدخول وصلاحيات قاعدة البيانات.');
-      products = products.map(x => String(x.id) === String(editingId) ? data[0] : x);
-      resetForm(); $('adminPanel').classList.remove('open');
-      renderProducts(); route();
-      showStatus('تم حفظ التعديلات.');
+      const updatedItem = data || { ...(cur || {}), ...row, id: editingId };
+      products = products.map(x => String(x.id) === String(editingId) ? updatedItem : x);
+      resetForm();
+      $('adminPanel').classList.remove('open');
+      renderProducts();
+      if (curProduct && String(curProduct.id) === String(editingId)) {
+        showDetail(updatedItem, { preserveScroll: true });
+      }
+      showStatus(resolvedOldPrice ? 'تم حفظ التعديل وتفعيل عرض الخصم.' : 'تم حفظ التعديلات ونشرها بنجاح.');
     } else {
+      const row = {
+        title: titleVal,
+        price: priceVal,
+        old_price: (manualOldVal && priceNum(manualOldVal) > priceNum(priceVal)) ? manualOldVal : null,
+        category: 'عام',
+        condition: condVal,
+        description: descVal,
+        image_url: cover ? cover.url : '',
+        media
+      };
       const { data, error } = await supabase.from('products').insert([row]).select().single();
       if (error) throw new Error('تعذر حفظ المنتج: ' + error.message);
       products.unshift(data);
-      resetForm(); goHome(); renderProducts();
+      resetForm();
+      goHome();
+      renderProducts();
       showStatus('تم نشر المنتج بنجاح.');
     }
   } catch (err) {
@@ -1386,7 +1527,10 @@ $('productForm').addEventListener('submit', async e => {
 });
 
 function resetForm() {
-  editingId = null; files = []; renderPrev();
+  editingId = null;
+  editingBasePrice = '';
+  files = [];
+  renderPrev();
   $('productForm').reset();
   $('panelTitle').textContent = 'إضافة منتج جديد';
   $('publishBtn').textContent = 'نشر المنتج';
@@ -1396,24 +1540,24 @@ function startEdit(id) {
   if (!ownerMode || !p) return;
   resetForm();
   editingId = p.id;
+  editingBasePrice = p.price || '';
   $('pTitle').value = p.title || '';
   $('pPrice').value = p.price || '';
-  $('pOldPrice').value = p.old_price || '';
+  $('pOldPrice').value = hasDeal(p) ? (p.old_price || '') : '';
   $('pCondition').value = cond(p.condition);
   if (!$('pCondition').value) $('pCondition').selectedIndex = 0;
   $('pDesc').value = p.description || '';
   files = getMedia(p).slice(); renderPrev();
-  $('panelTitle').textContent = 'تعديل المنتج';
-  $('publishBtn').textContent = 'حفظ التعديلات';
+  $('panelTitle').textContent = 'تعديل المنتج ونشر التغييرات';
+  $('publishBtn').textContent = 'حفظ ونشر التعديل';
   $('adminPanel').classList.add('open');
   scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 async function removeProduct(id) {
   if (!ownerMode || !confirm('هل تريد حذف هذا المنتج نهائياً؟')) return;
-  const { data, error } = await supabase.from('products').delete().eq('id', id).select();
+  const { error } = await supabase.from('products').delete().eq('id', id);
   if (error) return showStatus('تعذر حذف المنتج: ' + error.message);
-  if (!data || !data.length) return showStatus('لم يتم الحذف. تأكد من تسجيل الدخول وصلاحيات قاعدة البيانات.');
   products = products.filter(p => String(p.id) !== String(id));
   renderProducts(); route();
   showStatus('تم حذف المنتج بنجاح.');
