@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#0D6E6E" />
-<title>Used deals — منتجات مستعملة مختارة</title>
+<title>Used Deals — منتجات مستعملة مختارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,10 +23,9 @@
   --brand: #0D6E6E;
   --brand-dark: #095252;
   --brand-soft: #E6F3F2;
-  --deals-green: #15803D;
-  --deals-green-vivid: #16A34A;
-  --deals-green-soft: #DCFCE7;
-  --deals-green-border: #86EFAC;
+  --deals-green: #16A34A;
+  --deals-green-deep: #15803D;
+  --deals-green-glow: rgba(22, 163, 74, 0.24);
   --accent: #B45309;
   --accent-soft: #FEF3C7;
   --star: #F59E0B;
@@ -93,9 +92,12 @@ header {
 }
 .store-title {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
+  direction: ltr;
+  unicode-bidi: isolate;
   font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 900;
@@ -109,27 +111,27 @@ header {
   transition: transform 0.18s var(--ease);
 }
 .store-title:active { transform: scale(0.97); }
-.store-title-word {
+.store-title-used {
   color: var(--ink);
+  font-weight: 900;
+  line-height: 1.25;
 }
 .store-title-deals {
   display: inline-flex;
   align-items: center;
-  color: var(--deals-green);
-  background: var(--deals-green-soft);
-  border: 1px solid var(--deals-green-border);
-  padding: 1px 10px;
+  justify-content: center;
+  background: var(--deals-green);
+  color: #FFFFFF;
+  padding: 2px 13px 3px;
   border-radius: 999px;
-  line-height: 1.25;
-  font-weight: 900;
-  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.12);
-  transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  line-height: 1.2;
+  font-weight: 800;
+  box-shadow: 0 4px 12px var(--deals-green-glow);
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .store-title:hover .store-title-deals {
-  background: var(--deals-green-vivid);
-  border-color: var(--deals-green-vivid);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24);
+  background: var(--deals-green-deep);
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.32);
 }
 
 /* ---------- Owner Bar ---------- */
@@ -1231,7 +1233,7 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
 
 <header>
   <div class="container header-inner">
-    <a href="#home" class="store-title" id="storeBrandLink"><span class="store-title-word">Used</span> <span class="store-title-deals">deals</span></a>
+    <a href="#home" class="store-title" id="storeBrandLink"><span class="store-title-used">Used</span><span class="store-title-deals">Deals</span></a>
   </div>
   <div class="ownerbar" id="ownerBar">
     <div class="container">
@@ -1485,7 +1487,7 @@ const REVIEWS_BLOCK_HTML = `<section class="reviews-section" aria-label="آرا�
   <div class="reviews-header">
     <div class="reviews-title-wrap">
       <h2>آراء العملاء</h2>
-      <p>تقييم عام لتجربة التعامل والمنتجات في Used deals</p>
+      <p>تقييم عام لتجربة التعامل والمنتجات في Used Deals</p>
     </div>
     <div class="rating-summary" id="ratingSummary">
       <span class="rating-avg" id="avgRatingNum">5.0</span>
@@ -1561,7 +1563,7 @@ function renderReviewsUI() {
   countEl.textContent = total ? `${total} ${total === 1 ? 'تقييم' : 'تقييمات'}` : 'لا توجد تقييمات بعد';
 
   if (!total) {
-    listEl.innerHTML = '<div class="reviews-empty">كن أول من يقيّم تجربة التعامل مع Used deals بالنجوم والكتابة.</div>';
+    listEl.innerHTML = '<div class="reviews-empty">كن أول من يقيّم تجربة التعامل مع Used Deals بالنجوم والكتابة.</div>';
     return;
   }
 
@@ -1759,7 +1761,7 @@ const step = d => { if (curMedia.length < 2) return; gIdx = (gIdx + d + curMedia
 function showDetail(p, opts = {}) {
   curProduct = p;
   curMedia = getMedia(p); gIdx = 0;
-  document.title = `${p.title} | Used deals`;
+  document.title = `${p.title} | Used Deals`;
   document.body.classList.add('in-detail');
   const pct = discPct(p);
   const thumbs = curMedia.length > 1 ? `<div class="thumbs">${curMedia.map((x, i) => `<button type="button" class="th" data-i="${i}" aria-label="وسائط ${i + 1}">${
@@ -1799,7 +1801,7 @@ function route() {
   const p = m && products.find(x => String(x.id) === decodeURIComponent(m[1]));
   if (p) return showDetail(p);
   curProduct = null;
-  document.title = 'Used deals — منتجات مستعملة مختارة';
+  document.title = 'Used Deals — منتجات مستعملة مختارة';
   document.body.classList.remove('in-detail');
   $('detailCard').innerHTML = '';
   $('productDetailView').classList.remove('active');
