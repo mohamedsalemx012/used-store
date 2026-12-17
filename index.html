@@ -24,7 +24,7 @@
   --brand-dark: #095252;
   --brand-soft: #E6F3F2;
   --deals-green: #15803D;
-  --deals-green-vibrant: #16A34A;
+  --deals-green-vivid: #16A34A;
   --deals-green-soft: #DCFCE7;
   --deals-green-border: #86EFAC;
   --accent: #B45309;
@@ -95,6 +95,7 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   font-family: var(--font-display);
   font-size: 1.55rem;
   font-weight: 900;
@@ -105,26 +106,30 @@ header {
   user-select: none;
   padding: 2px 12px;
   border-radius: 999px;
-  transition: transform 0.16s var(--ease);
+  transition: transform 0.18s var(--ease);
 }
 .store-title:active { transform: scale(0.97); }
-.store-title-deal {
+.store-title-word {
+  color: var(--ink);
+}
+.store-title-deals {
+  display: inline-flex;
+  align-items: center;
   color: var(--deals-green);
   background: var(--deals-green-soft);
   border: 1px solid var(--deals-green-border);
   padding: 1px 10px;
   border-radius: 999px;
-  margin-inline-start: 6px;
   line-height: 1.25;
-  display: inline-block;
+  font-weight: 900;
   box-shadow: 0 2px 6px rgba(22, 163, 74, 0.12);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
 }
-.store-title:hover .store-title-deal {
-  background: var(--deals-green-vibrant);
-  border-color: var(--deals-green-vibrant);
+.store-title:hover .store-title-deals {
+  background: var(--deals-green-vivid);
+  border-color: var(--deals-green-vivid);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24);
 }
 
 /* ---------- Owner Bar ---------- */
@@ -1226,7 +1231,7 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
 
 <header>
   <div class="container header-inner">
-    <a href="#home" class="store-title" id="storeBrandLink">Used <span class="store-title-deal">deals</span></a>
+    <a href="#home" class="store-title" id="storeBrandLink"><span class="store-title-word">Used</span> <span class="store-title-deals">deals</span></a>
   </div>
   <div class="ownerbar" id="ownerBar">
     <div class="container">
@@ -1271,3 +1276,803 @@ footer { max-width: 1140px; margin: 0 auto; padding: 0 var(--pad) 34px; }
           <label for="pImageUrl">أو رابط صورة مباشر (اختياري)</label>
           <input type="url" id="pImageUrl" placeholder="https://..." dir="ltr" />
         </div>
+        <div class="full-width">
+          <label for="pDesc">تفاصيل المنتج وحالته</label>
+          <textarea id="pDesc" placeholder="اكتب مدة الاستخدام، المشتملات، أو أي ملاحظات..."></textarea>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button type="submit" class="btn btn-primary" id="publishBtn">نشر المنتج</button>
+        <button type="button" class="btn btn-secondary" id="lockAdminBtn">إغلاق</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="catalog-view" id="catalogView">
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <span class="res-count" id="resCount">جاري التحميل...</span>
+        <div class="toolbar-controls">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="ابحث عن منتج أو تفصيل..." aria-label="بحث في المنتجات" />
+          </div>
+          <div class="sort-group">
+            <span class="ctrl-tag">ترتيب حسب:</span>
+            <div class="seg" id="sortSeg" role="group" aria-label="ترتيب المنتجات">
+              <button type="button" class="on" data-sort="new">الأحدث</button>
+              <button type="button" data-sort="low">الأقل سعراً</button>
+              <button type="button" data-sort="high">الأعلى سعراً</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="ctrl-tag">فلتر الحالة:</span>
+        <div class="filter-pills" id="condFilter" role="group" aria-label="تصفية حسب الحالة"></div>
+      </div>
+    </div>
+
+    <section class="grid" id="productsGrid">
+      <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+      <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+    </section>
+
+    <div id="catalogReviewsSlot"></div>
+
+    <section class="hero" aria-label="نبذة عن المتجر والتوصيل">
+      <div class="hero-content">
+        <span class="hero-eyebrow">معاينة حقيقية بالصور والفيديو</span>
+        <h2>منتجات مستعملة مختارة بحالة ممتازة</h2>
+        <p>تصفح القطع المتاحة حالياً بكل تفاصيلها واطلب مباشرة عبر واتساب بدون خطوات معقدة.</p>
+        <div class="hero-perks">
+          <span class="hero-perk">استلام من فلمنج</span>
+          <span class="hero-perk">توصيل داخل الإسكندرية</span>
+          <span class="hero-perk">شحن لجميع المحافظات</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="product-detail-view" id="productDetailView">
+    <div class="detail-top-actions">
+      <button type="button" class="btn btn-secondary" id="backToCatalogBtn">→ العودة إلى المنتجات</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="shareLinkBtn">نسخ رابط المنتج</button>
+    </div>
+    <div class="detail-card" id="detailCard"></div>
+    <div id="relatedWrap" hidden>
+      <h2 class="sec">منتجات أخرى قد تهمك</h2>
+      <div class="grid" id="related"></div>
+    </div>
+    <div id="detailReviewsSlot"></div>
+    <div class="buybar" id="buyBar"></div>
+  </section>
+</main>
+
+<footer id="shipFooter"></footer>
+
+<dialog id="loginDlg">
+  <h2>دخول المالك</h2>
+  <form id="loginForm">
+    <div style="margin-bottom:12px">
+      <label for="lEmail">البريد الإلكتروني</label>
+      <input type="email" id="lEmail" dir="ltr" autocomplete="username" required />
+    </div>
+    <div>
+      <label for="lPass">كلمة المرور</label>
+      <input type="password" id="lPass" dir="ltr" autocomplete="current-password" required />
+    </div>
+    <div class="err" id="loginErr"></div>
+    <div class="admin-actions">
+      <button type="submit" class="btn btn-primary">دخول</button>
+      <button type="button" class="btn btn-secondary" id="closeLogin">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module">
+/*CC-START*/
+let createClient;
+for (const u of ['https://esm.sh/@supabase/supabase-js@2', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm']) {
+  try {
+    ({ createClient } = await Promise.race([import(u), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]));
+    break;
+  } catch (e) { console.error('تعذر تحميل المكتبة من', u, e); }
+}
+if (!createClient) createClient = () => ({
+  auth: { onAuthStateChange() {}, signInWithPassword: async () => ({ error: { message: 'offline' } }), signOut: async () => {} },
+  from: () => ({ select: () => ({ order: async () => ({ data: null, error: { message: 'تعذر تحميل مكتبة Supabase من الإنترنت. حدّث الصفحة أو جرّب شبكة أخرى.' } }) }) })
+});
+/*CC-END*/
+
+const SUPABASE_URL = 'https://otexxcekueowiflptsah.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_G4VjSzmCa1NOOhM1jCBC6g_sXc_nSOG';
+const STORAGE_BUCKET = 'product-images';
+const WHATSAPP_PHONE = '201557270937';
+const CONDITIONS = ['new', 'used like new', 'used-good', 'used-fair'];
+const OLD_COND = { 'كسر زيرو': 'new', 'ممتازة': 'used like new', 'جيدة جداً': 'used-good', 'مقبولة': 'used-fair' };
+const COND_LABELS = {
+  'all': 'الكل',
+  'new': 'جديد • new',
+  'used like new': 'كسر زيرو • like new',
+  'used-good': 'مستعمل جيد • good',
+  'used-fair': 'مقبول • fair'
+};
+const STAR_WORDS = { 1: 'مقبول', 2: 'جيد', 3: 'جيد جداً', 4: 'ممتاز', 5: 'تجربة ممتازة' };
+const cond = c => OLD_COND[c] || c || '';
+const MAX_FILES = 12;
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let products = [], loaded = false, sortBy = 'new', filterCond = 'all', searchQuery = '';
+let reviews = [], selectedRating = 5, reviewsDbReady = false;
+let ownerMode = false, files = [], editingId = null, editingBasePrice = '', curProduct = null, curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
+
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const getMedia = p => Array.isArray(p.media) && p.media.length ? p.media : (p.image_url ? [{ url: p.image_url, type: 'image' }] : []);
+const priceNum = s => {
+  const t = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,،]/g, '');
+  const m = t.match(/\d+(\.\d+)?/);
+  return m ? parseFloat(m[0]) : 0;
+};
+const waNumber = WHATSAPP_PHONE.replace(/\D/g, '');
+const productLink = p => `${location.origin}${location.pathname}#p-${p.id}`;
+const waUrl = p => `https://wa.me/${waNumber}?text=` + encodeURIComponent(`مرحباً، مهتم بشراء المنتج: ${p.title} (${priceText(p)})\n${productLink(p)}`);
+const goHome = () => { if (location.hash.startsWith('#p-')) location.hash = 'home'; };
+const fmtNum = s => {
+  const n = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ج\.?\s?م\.?|جنيه|جنية|egp|le/gi, '').replace(/[٬,،\s]/g, '');
+  return /^\d+(\.\d+)?$/.test(n) ? Number(n).toLocaleString('en-US') : null;
+};
+const priceText = p => { const n = fmtNum(p.price); return n ? `${n} ج.م` : String(p.price || ''); };
+const hasDeal = p => {
+  const o = priceNum(p.old_price), n = priceNum(p.price);
+  return o > n && n > 0;
+};
+const discPct = p => {
+  if (!hasDeal(p)) return 0;
+  return Math.round((1 - priceNum(p.price) / priceNum(p.old_price)) * 100);
+};
+const saveAmtFormatted = p => {
+  if (!hasDeal(p)) return '';
+  const diff = priceNum(p.old_price) - priceNum(p.price);
+  return diff > 0 ? Number(diff.toFixed(2)).toLocaleString('en-US') : '';
+};
+
+const cardPriceHTML = p => {
+  const n = fmtNum(p.price), o = fmtNum(p.old_price);
+  const deal = hasDeal(p);
+  return `<div class="product-price price${deal ? ' is-deal' : ''}">${
+    n ? `<span class="num">${n}</span><span class="cur">ج.م</span>` : `<span class="num" style="font-size:1.05rem">${esc(p.price)}</span>`
+  }${deal && o ? `<s class="old">${o}</s>` : ''}</div>`;
+};
+
+const detailPricePlateHTML = p => {
+  const n = fmtNum(p.price), o = fmtNum(p.old_price);
+  const deal = hasDeal(p), pct = discPct(p), saved = saveAmtFormatted(p);
+  return `<div class="price-plate${deal ? ' is-deal' : ''}">
+    ${deal ? `<div class="deal-top-row">${pct ? `<span class="amazon-pct">خصم -${pct}%</span>` : ''}<span class="amazon-label">سعر مخفّض مميز</span></div>` : ''}
+    <div class="detail-price price">
+      ${n ? `<span class="num">${n}</span><span class="cur">ج.م</span>` : `<span class="num" style="font-size:1.25rem">${esc(p.price)}</span>`}
+      ${deal && o ? `<s class="old">كان ${o} ج.م</s>` : ''}
+    </div>
+    ${deal && saved ? `<div class="save-caption">توفّر ${saved} ج.م مقارنة بالسعر السابق</div>` : ''}
+  </div>`;
+};
+
+const buybarPriceHTML = p => {
+  const n = fmtNum(p.price), o = fmtNum(p.old_price);
+  const deal = hasDeal(p);
+  return `<div class="price${deal ? ' is-deal' : ''}">${
+    n ? `<span class="num">${n}</span><span class="cur">ج.م</span>` : `<span class="num" style="font-size:1.1rem">${esc(p.price)}</span>`
+  }${deal && o ? `<s class="old">${o}</s>` : ''}</div>`;
+};
+
+const SHIP = `<div class="ship">
+  <div class="ship-head">تفاصيل الاستلام والشحن والدفع</div>
+  <div class="ship-grid">
+    <div class="ship-item"><h4>مكان الاستلام</h4><p>الإسكندرية — محطة ترام فلمنج عند شبايك</p></div>
+    <div class="ship-item"><h4>شحن داخل الإسكندرية</h4><p>أوبر / مرسول / إندرايف</p></div>
+    <div class="ship-item"><h4>شحن خارج الإسكندرية</h4><p>أرامكس أو الموقف</p></div>
+  </div>
+  <div class="ship-notes">
+    <span class="pay">في حالة الشحن الدفع بيكون مقدماً كامل المبلغ + الشحن</span>
+    <span class="warn">لا يوجد استرجاع أو استبدال</span>
+  </div>
+</div>`;
+$('shipFooter').innerHTML = SHIP;
+
+/* ---------- تقييم المتجر ككل وآراء العملاء (عبر Supabase لجميع الأجهزة) ---------- */
+const REVIEWS_BLOCK_HTML = `<section class="reviews-section" aria-label="آراء العملاء وتقييم المتجر">
+  <div class="reviews-header">
+    <div class="reviews-title-wrap">
+      <h2>آراء العملاء</h2>
+      <p>تقييم عام لتجربة التعامل والمنتجات في Used deals</p>
+    </div>
+    <div class="rating-summary" id="ratingSummary">
+      <span class="rating-avg" id="avgRatingNum">5.0</span>
+      <div>
+        <div class="stars-display" id="avgStarsDisplay" aria-hidden="true">★★★★★</div>
+        <div class="rating-meta" id="reviewsCountText">0 تقييم</div>
+      </div>
+    </div>
+  </div>
+
+  <form class="review-form-box" id="reviewForm">
+    <div class="star-picker-row">
+      <span class="ctrl-tag">اختر تقييمك للمتجر (من 5 نجوم):</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div class="star-picker" id="starPicker" role="radiogroup" aria-label="التقييم بالنجوم من 1 إلى 5">
+          ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star-btn active" data-rate="${n}" aria-label="${n} نجوم">★</button>`).join('')}
+        </div>
+        <span class="star-choice-label" id="starChoiceLabel">${STAR_WORDS[5]}</span>
+      </div>
+    </div>
+    <div class="review-inputs">
+      <div>
+        <label for="revName">اسمك (اختياري)</label>
+        <input type="text" id="revName" maxlength="50" placeholder="مثال: أحمد محمود" />
+      </div>
+      <div>
+        <label for="revComment">اكتب رأيك في المتجر *</label>
+        <input type="text" id="revComment" maxlength="280" placeholder="اكتب تعليقك عن جودة المنتجات أو سرعة التواصل والاستلام..." required />
+      </div>
+    </div>
+    <div class="review-submit-row">
+      <span class="review-feedback" id="reviewFeedback"></span>
+      <button type="submit" class="btn btn-primary btn-sm" id="submitReviewBtn">إرسال التقييم</button>
+    </div>
+  </form>
+
+  <div class="reviews-list" id="reviewsList"></div>
+</section>`;
+
+function mountReviewsSection() {
+  const inDetail = document.body.classList.contains('in-detail');
+  const target = inDetail ? $('detailReviewsSlot') : $('catalogReviewsSlot');
+  const other = inDetail ? $('catalogReviewsSlot') : $('detailReviewsSlot');
+  if (other) other.innerHTML = '';
+  if (target && !target.querySelector('.reviews-section')) {
+    target.innerHTML = REVIEWS_BLOCK_HTML;
+    bindReviewEvents();
+  }
+  renderReviewsUI();
+}
+
+function starsRowHTML(val) {
+  const r = Math.max(1, Math.min(5, Math.round(Number(val) || 5)));
+  return [1, 2, 3, 4, 5].map(i => `<span class="${i <= r ? '' : 'dim'}">★</span>`).join('');
+}
+
+function formatReviewDate(iso) {
+  try {
+    const d = iso ? new Date(iso) : new Date();
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' });
+  } catch { return ''; }
+}
+
+function renderReviewsUI() {
+  const avgEl = $('avgRatingNum'), starsEl = $('avgStarsDisplay'), countEl = $('reviewsCountText'), listEl = $('reviewsList');
+  if (!avgEl || !starsEl || !countEl || !listEl) return;
+
+  const total = reviews.length;
+  const avg = total ? (reviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0) / total) : 4.1;
+  avgEl.textContent = avg.toFixed(1);
+  starsEl.innerHTML = starsRowHTML(avg);
+  countEl.textContent = total ? `${total} ${total === 1 ? 'تقييم' : 'تقييمات'}` : 'لا توجد تقييمات بعد';
+
+  if (!total) {
+    listEl.innerHTML = '<div class="reviews-empty">كن أول من يقيّم تجربة التعامل مع Used deals بالنجوم والكتابة.</div>';
+    return;
+  }
+
+  listEl.innerHTML = reviews.map(item => `
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="reviewer-name">${esc(item.author || 'عميل')}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="stars-display" style="font-size:0.95rem" aria-label="${esc(item.rating)} من 5 نجوم">${starsRowHTML(item.rating)}</span>
+          <span class="review-date">${esc(formatReviewDate(item.created_at))}</span>
+        </div>
+      </div>
+      <p class="review-comment">${esc(item.comment)}</p>
+      <button type="button" class="review-del" data-del-rev="${esc(item.id)}">حذف التقييم</button>
+    </article>
+  `).join('');
+}
+
+function updateStarPickerUI(rate) {
+  selectedRating = rate;
+  document.querySelectorAll('#starPicker .star-btn').forEach(btn => {
+    const n = Number(btn.dataset.rate);
+    btn.classList.toggle('active', n <= rate);
+  });
+  const lbl = $('starChoiceLabel');
+  if (lbl) lbl.textContent = STAR_WORDS[rate] || '';
+}
+
+async function loadReviews() {
+  try {
+    const { data, error } = await supabase.from('store_reviews').select('*').order('created_at', { ascending: false });
+    if (error) {
+      reviewsDbReady = false;
+      reviews = [];
+      renderReviewsUI();
+      return;
+    }
+    reviewsDbReady = true;
+    reviews = Array.isArray(data) ? data : [];
+    renderReviewsUI();
+  } catch {
+    reviewsDbReady = false;
+    reviews = [];
+    renderReviewsUI();
+  }
+}
+
+function bindReviewEvents() {
+  const picker = $('starPicker');
+  if (picker && !picker.dataset.bound) {
+    picker.dataset.bound = '1';
+    picker.addEventListener('click', e => {
+      const btn = e.target.closest('[data-rate]');
+      if (!btn) return;
+      updateStarPickerUI(Number(btn.dataset.rate));
+    });
+  }
+
+  const form = $('reviewForm');
+  if (form && !form.dataset.bound) {
+    form.dataset.bound = '1';
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fb = $('reviewFeedback');
+      const nameInput = $('revName');
+      const commentInput = $('revComment');
+      const submitBtn = $('submitReviewBtn');
+      const author = (nameInput.value || '').trim() || 'عميل';
+      const comment = (commentInput.value || '').trim();
+
+      if (!comment) {
+        if (fb) { fb.className = 'review-feedback err'; fb.textContent = 'من فضلك اكتب تعليقك قبل الإرسال.'; }
+        commentInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      if (fb) { fb.className = 'review-feedback'; fb.textContent = 'جاري حفظ التقييم...'; }
+
+      try {
+        const { data, error } = await supabase.from('store_reviews').insert([{
+          author,
+          rating: selectedRating,
+          comment
+        }]).select().single();
+
+        if (error) {
+          if (fb) {
+            fb.className = 'review-feedback err';
+            fb.textContent = 'تعذر حفظ التقييم على الخادم (' + error.message + '). تأكد من إنشاء جدول store_reviews في Supabase.';
+          }
+          return;
+        }
+
+        reviewsDbReady = true;
+        if (data) {
+          reviews = [data, ...reviews];
+        } else {
+          await loadReviews();
+        }
+        commentInput.value = '';
+        nameInput.value = '';
+        updateStarPickerUI(5);
+        renderReviewsUI();
+        if (fb) { fb.className = 'review-feedback'; fb.textContent = 'شكراً لك، تم نشر تقييمك لجميع الأجهزة.'; }
+      } catch (err) {
+        if (fb) {
+          fb.className = 'review-feedback err';
+          fb.textContent = 'تعذر الاتصال بالخادم: ' + (err?.message || 'خطأ غير معروف');
+        }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+}
+
+async function removeReview(id) {
+  if (!ownerMode || !reviewsDbReady) return;
+  const { error } = await supabase.from('store_reviews').delete().eq('id', id);
+  if (error) return showStatus('تعذر حذف التقييم: ' + error.message);
+  reviews = reviews.filter(r => String(r.id) !== String(id));
+  renderReviewsUI();
+  showStatus('تم حذف التقييم.');
+}
+
+function showStatus(msg) {
+  $('statusMsg').textContent = msg;
+  $('statusMsg').className = 'status-msg show';
+  clearTimeout(showStatus.t);
+  showStatus.t = setTimeout(() => $('statusMsg').className = 'status-msg', 5500);
+}
+
+$('pCondition').innerHTML = CONDITIONS.map(c => `<option value="${c}">${c}</option>`).join('');
+$('condFilter').innerHTML = ['all', ...CONDITIONS].map(c =>
+  `<button type="button" class="pill${c === 'all' ? ' on' : ''}" data-cond="${c}">${COND_LABELS[c] || c}</button>`
+).join('');
+
+/* ---------- المنتجات ---------- */
+async function loadProducts() {
+  const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false });
+  if (error) {
+    $('productsGrid').innerHTML = '<div class="empty">تعذر تحميل المنتجات حالياً.</div>';
+    showStatus('خطأ في الاتصال بقاعدة البيانات: ' + error.message);
+  } else {
+    products = data || [];
+    loaded = true;
+    renderProducts();
+  }
+  route();
+}
+
+function cardHTML(p, i) {
+  const m = getMedia(p), c = m.find(x => x.type === 'image') || m[0], hasVid = m.some(x => x.type === 'video');
+  const cover = !c ? '<div class="noimg">لا توجد صورة</div>'
+    : c.type === 'video' ? `<video src="${esc(c.url)}#t=0.1" preload="metadata" muted playsinline></video>`
+    : `<img src="${esc(c.url)}" alt="${esc(p.title)}" loading="lazy" decoding="async" />`;
+  const pct = discPct(p);
+  return `<article class="product-card" style="--i:${Math.min(i || 0, 8)}">
+    <a class="card-link" href="#p-${esc(p.id)}">
+      <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(cond(p.condition))}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}${pct ? `<span class="badge off">-${pct}%</span>` : ''}</div>
+      <div class="product-body"><h3 class="product-title">${esc(p.title)}</h3>${cardPriceHTML(p)}</div>
+    </a>
+    <div class="owner-controls"><button type="button" class="btn btn-primary btn-sm" data-edit="${esc(p.id)}">تعديل</button><button type="button" class="btn btn-secondary btn-sm" data-del="${esc(p.id)}">تم البيع / حذف</button></div>
+  </article>`;
+}
+
+function renderProducts() {
+  let list = products.slice();
+  if (filterCond !== 'all') list = list.filter(p => cond(p.condition) === filterCond);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p =>
+      String(p.title || '').toLowerCase().includes(q) ||
+      String(p.description || '').toLowerCase().includes(q) ||
+      String(cond(p.condition) || '').toLowerCase().includes(q)
+    );
+  }
+  if (sortBy !== 'new') list.sort((a, b) => sortBy === 'low' ? priceNum(a.price) - priceNum(b.price) : priceNum(b.price) - priceNum(a.price));
+  $('resCount').textContent = `${list.length} منتج متاح`;
+  $('productsGrid').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">لا توجد منتجات مطابقة للبحث أو الفلتر الحالي.</div>';
+}
+
+/* ---------- صفحة المنتج ---------- */
+function setStage() {
+  const m = curMedia[gIdx], n = curMedia.length;
+  $('stage').innerHTML = (!m ? '<div class="noimg">لا توجد صورة</div>'
+    : m.type === 'video' ? `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`
+    : `<img src="${esc(m.url)}" alt="" />`) +
+    (n > 1 ? `<button type="button" class="arrow prev" data-dir="-1" aria-label="السابق">›</button><button type="button" class="arrow next" data-dir="1" aria-label="التالي">‹</button><span class="count">${gIdx + 1} / ${n}</span>` : '');
+  document.querySelectorAll('.th').forEach((t, i) => t.classList.toggle('on', i === gIdx));
+}
+const step = d => { if (curMedia.length < 2) return; gIdx = (gIdx + d + curMedia.length) % curMedia.length; setStage(); };
+
+function showDetail(p, opts = {}) {
+  curProduct = p;
+  curMedia = getMedia(p); gIdx = 0;
+  document.title = `${p.title} | Used deals`;
+  document.body.classList.add('in-detail');
+  const pct = discPct(p);
+  const thumbs = curMedia.length > 1 ? `<div class="thumbs">${curMedia.map((x, i) => `<button type="button" class="th" data-i="${i}" aria-label="وسائط ${i + 1}">${
+    x.type === 'video' ? `<video src="${esc(x.url)}#t=0.1" preload="metadata" muted></video><i>▶</i>` : `<img src="${esc(x.url)}" alt="" />`}</button>`).join('')}</div>` : '';
+  $('detailCard').innerHTML = `<div><div class="stage" id="stage"></div>${thumbs}</div>
+    <div>
+      <div class="detail-meta">
+        <span class="meta-tag">الحالة: ${esc(cond(p.condition) || 'غير محددة')}</span>
+        ${pct ? `<span class="meta-tag" style="background:var(--deal-soft);color:var(--deal-red);border-color:var(--deal-border)">خصم -${pct}%</span>` : ''}
+      </div>
+      <h1 class="detail-title">${esc(p.title)}</h1>
+      ${detailPricePlateHTML(p)}
+      <div class="detail-desc-box"><div class="detail-desc-label">تفاصيل المنتج</div><p class="detail-desc">${esc((p.description || '').trim() || 'لا توجد تفاصيل إضافية مضافة لهذا المنتج.')}</p></div>
+      ${SHIP}
+    </div>`;
+  $('buyBar').innerHTML = `<div><small>${hasDeal(p) ? 'السعر بعد الخصم' : 'السعر'}</small>${buybarPriceHTML(p)}</div><a class="btn btn-wa" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a>`;
+  const rel = products.filter(x => x.id !== p.id).slice(0, 4);
+  $('relatedWrap').hidden = !rel.length;
+  $('related').innerHTML = rel.map(cardHTML).join('');
+  setStage();
+  $('catalogView').classList.add('hidden');
+  const detailEl = $('productDetailView');
+  if (!opts.preserveScroll) {
+    detailEl.classList.remove('active');
+    void detailEl.offsetWidth;
+    detailEl.classList.add('active');
+    scrollTo({ top: 0, behavior: 'instant' });
+  } else {
+    detailEl.classList.add('active');
+  }
+  mountReviewsSection();
+}
+
+function route() {
+  if (location.hash === '#admin') { history.replaceState(null, '', '#home'); openLogin(); }
+  const m = location.hash.match(/^#p-(.+)$/);
+  const p = m && products.find(x => String(x.id) === decodeURIComponent(m[1]));
+  if (p) return showDetail(p);
+  curProduct = null;
+  document.title = 'Used deals — منتجات مستعملة مختارة';
+  document.body.classList.remove('in-detail');
+  $('detailCard').innerHTML = '';
+  $('productDetailView').classList.remove('active');
+  const catEl = $('catalogView');
+  catEl.classList.remove('hidden');
+  catEl.style.animation = 'none';
+  void catEl.offsetWidth;
+  catEl.style.animation = '';
+  mountReviewsSection();
+}
+
+/* ---------- دخول المالك ---------- */
+function setOwner(on) {
+  ownerMode = on;
+  document.body.classList.toggle('owner-mode', on);
+  $('ownerBar').classList.toggle('on', on);
+  if (!on) { $('adminPanel').classList.remove('open'); if (editingId) resetForm(); }
+}
+const openLogin = () => ownerMode ? $('adminPanel').classList.add('open') : $('loginDlg').showModal();
+supabase.auth.onAuthStateChange((_e, s) => setOwner(!!s));
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginErr').textContent = '';
+  const { error } = await supabase.auth.signInWithPassword({ email: $('lEmail').value.trim(), password: $('lPass').value });
+  if (error) { $('loginErr').textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'; return; }
+  $('loginForm').reset();
+  $('loginDlg').close();
+  $('adminPanel').classList.add('open');
+});
+$('closeLogin').onclick = () => $('loginDlg').close();
+$('logoutBtn').onclick = () => supabase.auth.signOut();
+$('toggleAdminBtn').onclick = () => {
+  if ($('adminPanel').classList.contains('open') && !editingId) return $('adminPanel').classList.remove('open');
+  resetForm(); $('adminPanel').classList.add('open');
+};
+$('lockAdminBtn').onclick = () => { resetForm(); $('adminPanel').classList.remove('open'); };
+
+// الدخول مخفي عن الزوار: اضغط على العنوان 5 مرات، أو افتح الموقع بإضافة #admin للرابط
+$('storeBrandLink').addEventListener('click', e => {
+  e.preventDefault();
+  location.hash = 'home';
+  scrollTo({ top: 0, behavior: 'smooth' });
+  clearTimeout(tapT);
+  if (++taps >= 5) { taps = 0; openLogin(); } else tapT = setTimeout(() => taps = 0, 2500);
+});
+
+/* ---------- رفع الصور والفيديوهات ---------- */
+function renderPrev() {
+  $('previews').innerHTML = files.map((f, i) => {
+    const isF = f instanceof File, u = isF ? URL.createObjectURL(f) : f.url, vid = isF ? f.type.startsWith('video') : f.type === 'video';
+    return `<div class="pv">${vid ? `<video src="${esc(u)}" muted></video><i>▶</i>` : `<img src="${esc(u)}" alt="" />`}<button type="button" data-rm="${i}" aria-label="حذف">×</button>${i ? '' : '<b>الغلاف</b>'}</div>`;
+  }).join('');
+}
+$('pickBtn').onclick = () => $('pFiles').click();
+$('pFiles').onchange = e => { files = files.concat([...e.target.files]).slice(0, MAX_FILES); e.target.value = ''; renderPrev(); };
+
+async function compressImage(f) {
+  if (!f.type.startsWith('image/') || /gif|svg/.test(f.type)) return f;
+  try {
+    const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+    return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f;
+  } catch { return f; }
+}
+async function uploadFile(f) {
+  f = await compressImage(f);
+  const ext = (f.name.split('.').pop() || 'bin').toLowerCase();
+  const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(name, f, { cacheControl: '3600', upsert: false, contentType: f.type });
+  if (error) throw new Error('فشل رفع الملف: ' + error.message);
+  return { url: supabase.storage.from(STORAGE_BUCKET).getPublicUrl(name).data.publicUrl, type: f.type.startsWith('video') ? 'video' : 'image' };
+}
+
+$('productForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!ownerMode) return;
+  const btn = $('publishBtn');
+  btn.disabled = true;
+  try {
+    const media = [];
+    for (let i = 0; i < files.length; i++) {
+      btn.textContent = `جاري رفع الملفات (${i + 1}/${files.length})...`;
+      media.push(files[i] instanceof File ? await uploadFile(files[i]) : files[i]);
+    }
+    const url = $('pImageUrl').value.trim();
+    if (url) media.push({ url, type: 'image' });
+    btn.textContent = editingId ? 'جاري حفظ التعديلات...' : 'جاري النشر...';
+
+    const cover = media.find(m => m.type === 'image') || media[0];
+    const titleVal = $('pTitle').value.trim();
+    const priceVal = $('pPrice').value.trim();
+    const manualOldVal = $('pOldPrice').value.trim();
+    const condVal = $('pCondition').value;
+    const descVal = $('pDesc').value.trim();
+
+    if (editingId) {
+      const cur = products.find(x => String(x.id) === String(editingId));
+      const prevPriceStr = editingBasePrice || (cur ? cur.price : '');
+      const prevNum = priceNum(prevPriceStr);
+      const nextNum = priceNum(priceVal);
+      const manualOldNum = priceNum(manualOldVal);
+
+      let resolvedOldPrice = null;
+      if (manualOldVal && manualOldNum > nextNum && nextNum > 0) {
+        resolvedOldPrice = manualOldVal;
+      } else if (!manualOldVal && prevNum > 0 && nextNum > 0) {
+        if (nextNum < prevNum) {
+          resolvedOldPrice = prevPriceStr;
+        } else if (nextNum > prevNum) {
+          resolvedOldPrice = null;
+        } else {
+          resolvedOldPrice = priceNum(cur?.old_price) > nextNum ? cur.old_price : null;
+        }
+      } else if (!manualOldVal && priceVal === prevPriceStr && priceNum(cur?.old_price) > nextNum && nextNum > 0) {
+        resolvedOldPrice = cur.old_price;
+      }
+
+      const row = {
+        title: titleVal,
+        price: priceVal,
+        old_price: resolvedOldPrice,
+        category: 'عام',
+        condition: condVal,
+        description: descVal,
+        image_url: cover ? cover.url : '',
+        media
+      };
+
+      const { data, error } = await supabase.from('products').update(row).eq('id', editingId).select().single();
+      if (error) throw new Error('تعذر حفظ التعديلات: ' + error.message);
+      const updatedItem = data || { ...(cur || {}), ...row, id: editingId };
+      products = products.map(x => String(x.id) === String(editingId) ? updatedItem : x);
+      resetForm();
+      $('adminPanel').classList.remove('open');
+      renderProducts();
+      if (curProduct && String(curProduct.id) === String(editingId)) {
+        showDetail(updatedItem, { preserveScroll: true });
+      }
+      showStatus(resolvedOldPrice ? 'تم حفظ التعديل وتفعيل عرض الخصم.' : 'تم حفظ التعديلات ونشرها بنجاح.');
+    } else {
+      const row = {
+        title: titleVal,
+        price: priceVal,
+        old_price: (manualOldVal && priceNum(manualOldVal) > priceNum(priceVal)) ? manualOldVal : null,
+        category: 'عام',
+        condition: condVal,
+        description: descVal,
+        image_url: cover ? cover.url : '',
+        media
+      };
+      const { data, error } = await supabase.from('products').insert([row]).select().single();
+      if (error) throw new Error('تعذر حفظ المنتج: ' + error.message);
+      products.unshift(data);
+      resetForm();
+      goHome();
+      renderProducts();
+      showStatus('تم نشر المنتج بنجاح.');
+    }
+  } catch (err) {
+    showStatus(err.message || 'حدث خطأ أثناء النشر.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = editingId ? 'حفظ التعديلات' : 'نشر المنتج';
+  }
+});
+
+function resetForm() {
+  editingId = null;
+  editingBasePrice = '';
+  files = [];
+  renderPrev();
+  $('productForm').reset();
+  $('panelTitle').textContent = 'إضافة منتج جديد';
+  $('publishBtn').textContent = 'نشر المنتج';
+}
+function startEdit(id) {
+  const p = products.find(x => String(x.id) === String(id));
+  if (!ownerMode || !p) return;
+  resetForm();
+  editingId = p.id;
+  editingBasePrice = p.price || '';
+  $('pTitle').value = p.title || '';
+  $('pPrice').value = p.price || '';
+  $('pOldPrice').value = hasDeal(p) ? (p.old_price || '') : '';
+  $('pCondition').value = cond(p.condition);
+  if (!$('pCondition').value) $('pCondition').selectedIndex = 0;
+  $('pDesc').value = p.description || '';
+  files = getMedia(p).slice(); renderPrev();
+  $('panelTitle').textContent = 'تعديل المنتج ونشر التغييرات';
+  $('publishBtn').textContent = 'حفظ ونشر التعديل';
+  $('adminPanel').classList.add('open');
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function removeProduct(id) {
+  if (!ownerMode || !confirm('هل تريد حذف هذا المنتج نهائياً؟')) return;
+  const { error } = await supabase.from('products').delete().eq('id', id);
+  if (error) return showStatus('تعذر حذف المنتج: ' + error.message);
+  products = products.filter(p => String(p.id) !== String(id));
+  renderProducts(); route();
+  showStatus('تم حذف المنتج بنجاح.');
+}
+
+/* ---------- الأحداث ---------- */
+$('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value.trim();
+  renderProducts();
+});
+
+$('shareLinkBtn').onclick = async () => {
+  if (!curProduct) return;
+  const url = productLink(curProduct);
+  try {
+    await navigator.clipboard.writeText(url);
+    showStatus('تم نسخ رابط المنتج بنجاح.');
+  } catch {
+    showStatus(url);
+  }
+};
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  let b;
+  if ((b = t.closest('[data-edit]'))) return startEdit(b.dataset.edit);
+  if ((b = t.closest('[data-del]'))) return removeProduct(b.dataset.del);
+  if ((b = t.closest('[data-del-rev]'))) return removeReview(b.dataset.delRev);
+  if ((b = t.closest('[data-rm]'))) { files.splice(+b.dataset.rm, 1); return renderPrev(); }
+  if ((b = t.closest('[data-dir]'))) return step(+b.dataset.dir);
+  if ((b = t.closest('[data-i]'))) { gIdx = +b.dataset.i; return setStage(); }
+  if ((b = t.closest('[data-sort]'))) {
+    sortBy = b.dataset.sort;
+    document.querySelectorAll('#sortSeg button').forEach(btn => btn.classList.toggle('on', btn === b));
+    return renderProducts();
+  }
+  if ((b = t.closest('[data-cond]'))) {
+    filterCond = b.dataset.cond;
+    document.querySelectorAll('#condFilter .pill').forEach(btn => btn.classList.toggle('on', btn === b));
+    return renderProducts();
+  }
+});
+
+$('backToCatalogBtn').onclick = () => {
+  if (history.length > 1 && location.hash.startsWith('#p-')) history.back();
+  else location.hash = 'home';
+};
+
+// السحب باللمس في معرض الصور
+document.addEventListener('touchstart', e => {
+  if (e.target.closest('#stage')) tx = e.touches[0].clientX;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!tx || !e.target.closest('#stage')) { tx = 0; return; }
+  const dx = e.changedTouches[0].clientX - tx;
+  tx = 0;
+  if (Math.abs(dx) > 42) step(dx > 0 ? 1 : -1);
+}, { passive: true });
+
+// التنقل بلوحة المفاتيح داخل صفحة المنتج
+document.addEventListener('keydown', e => {
+  if (!$('productDetailView').classList.contains('active')) return;
+  if (e.key === 'ArrowLeft') step(1);
+  else if (e.key === 'ArrowRight') step(-1);
+  else if (e.key === 'Escape') goHome();
+});
+
+window.addEventListener('hashchange', route);
+mountReviewsSection();
+loadReviews();
+loadProducts();
+</script>
+</body>
+</html>
