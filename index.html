@@ -1382,7 +1382,7 @@ for (const u of ['https://esm.sh/@supabase/supabase-js@2', 'https://cdn.jsdelivr
 }
 if (!createClient) createClient = () => ({
   auth: { onAuthStateChange() {}, signInWithPassword: async () => ({ error: { message: 'offline' } }), signOut: async () => {} },
-  from: () => ({ select: () => ({ order: async () => ({ data: null, error: { message: 'تعذر تحميل مكتبة Supabase من الإنترنت. حدّث الصفحة أو جرّب شبكة أخرى.' } }) }) })
+  from: () => ({ select: () => ({ order: () => ({ limit: async () => ({ data: null, error: { message: 'تعذر تحميل مكتبة Supabase من الإنترنت. حدّث الصفحة أو جرّب شبكة أخرى.' } }) }) }) })
 });
 /*CC-END*/
 
@@ -1402,12 +1402,19 @@ const COND_LABELS = {
 const STAR_WORDS = { 1: 'مقبول', 2: 'جيد', 3: 'جيد جداً', 4: 'ممتاز', 5: 'تجربة ممتازة' };
 const cond = c => OLD_COND[c] || c || '';
 const MAX_FILES = 12;
+const PAGE_LIMIT = 100;
+const REVIEWS_LIMIT = 50;
+const CACHE_TTL_MS = 30000;
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let products = [], loaded = false, sortBy = 'new', filterCond = 'all', searchQuery = '';
 let reviews = [], selectedRating = 5, reviewsDbReady = false;
+let productsCacheAt = 0, reviewsCacheAt = 0;
 let ownerMode = false, files = [], editingId = null, editingBasePrice = '', curProduct = null, curMedia = [], gIdx = 0, taps = 0, tapT, tx = 0;
+
+const invalidateProductsCache = () => { productsCacheAt = 0; };
+const invalidateReviewsCache = () => { reviewsCacheAt = 0; };
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const getMedia = p => Array.isArray(p.media) && p.media.length ? p.media : (p.image_url ? [{ url: p.image_url, type: 'image' }] : []);
@@ -1592,9 +1599,18 @@ function updateStarPickerUI(rate) {
   if (lbl) lbl.textContent = STAR_WORDS[rate] || '';
 }
 
-async function loadReviews() {
+async function loadReviews(force = false) {
+  if (!force && reviewsCacheAt && Date.now() - reviewsCacheAt < CACHE_TTL_MS) {
+    renderReviewsUI();
+    return;
+  }
   try {
-    const { data, error } = await supabase.from('store_reviews').select('*').order('created_at', { ascending: false });
+    const { data, error } = await supabase
+      .from('store_reviews')
+      .select('id, author, rating, comment, created_at')
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .limit(REVIEWS_LIMIT);
     if (error) {
       reviewsDbReady = false;
       reviews = [];
@@ -1603,6 +1619,7 @@ async function loadReviews() {
     }
     reviewsDbReady = true;
     reviews = Array.isArray(data) ? data : [];
+    reviewsCacheAt = Date.now();
     renderReviewsUI();
   } catch {
     reviewsDbReady = false;
@@ -1648,7 +1665,7 @@ function bindReviewEvents() {
           author,
           rating: selectedRating,
           comment
-        }]).select().single();
+        }]).select('id, author, rating, comment, created_at').single();
 
         if (error) {
           if (fb) {
@@ -1659,10 +1676,12 @@ function bindReviewEvents() {
         }
 
         reviewsDbReady = true;
+        invalidateReviewsCache();
         if (data) {
-          reviews = [data, ...reviews];
+          reviews = [data, ...reviews].slice(0, REVIEWS_LIMIT);
+          reviewsCacheAt = Date.now();
         } else {
-          await loadReviews();
+          await loadReviews(true);
         }
         commentInput.value = '';
         nameInput.value = '';
@@ -1685,6 +1704,7 @@ async function removeReview(id) {
   if (!ownerMode || !reviewsDbReady) return;
   const { error } = await supabase.from('store_reviews').delete().eq('id', id);
   if (error) return showStatus('تعذر حذف التقييم: ' + error.message);
+  invalidateReviewsCache();
   reviews = reviews.filter(r => String(r.id) !== String(id));
   renderReviewsUI();
   showStatus('تم حذف التقييم.');
@@ -1703,14 +1723,25 @@ $('condFilter').innerHTML = ['all', ...CONDITIONS].map(c =>
 ).join('');
 
 /* ---------- المنتجات ---------- */
-async function loadProducts() {
-  const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false });
+async function loadProducts(force = false) {
+  if (!force && loaded && productsCacheAt && Date.now() - productsCacheAt < CACHE_TTL_MS) {
+    renderProducts();
+    route();
+    return;
+  }
+  const { data, error } = await supabase
+    .from('products')
+    .select('id, title, price, old_price, condition, description, image_url, media, created_at')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(PAGE_LIMIT);
   if (error) {
-    $('productsGrid').innerHTML = '<div class="empty">تعذر تحميل المنتجات حالياً.</div>';
+    $('productsGrid').innerHTML = '<div class="empty">تعذر تحميل المنتجات حالياً. <button type="button" class="btn btn-secondary btn-sm" style="margin-top:10px" data-retry-products>إعادة المحاولة</button></div>';
     showStatus('خطأ في الاتصال بقاعدة البيانات: ' + error.message);
   } else {
     products = data || [];
     loaded = true;
+    productsCacheAt = Date.now();
     renderProducts();
   }
   route();
@@ -1718,11 +1749,14 @@ async function loadProducts() {
 
 function cardHTML(p, i) {
   const m = getMedia(p), c = m.find(x => x.type === 'image') || m[0], hasVid = m.some(x => x.type === 'video');
+  const idx = i || 0;
+  const imgPriority = idx === 0 ? ' fetchpriority="high"' : '';
+  const imgLoading = idx < 4 ? 'eager' : 'lazy';
   const cover = !c ? '<div class="noimg">لا توجد صورة</div>'
     : c.type === 'video' ? `<video src="${esc(c.url)}#t=0.1" preload="metadata" muted playsinline></video>`
-    : `<img src="${esc(c.url)}" alt="${esc(p.title)}" loading="lazy" decoding="async" />`;
+    : `<img src="${esc(c.url)}" alt="${esc(p.title)}" loading="${imgLoading}" decoding="async"${imgPriority} />`;
   const pct = discPct(p);
-  return `<article class="product-card" style="--i:${Math.min(i || 0, 8)}">
+  return `<article class="product-card" style="--i:${Math.min(idx, 8)}">
     <a class="card-link" href="#p-${esc(p.id)}">
       <div class="thumb">${cover}${p.condition ? `<span class="badge cond">${esc(cond(p.condition))}</span>` : ''}${m.length > 1 || hasVid ? `<span class="badge cnt">${hasVid ? '▶ ' : ''}${m.length}</span>` : ''}${pct ? `<span class="badge off">-${pct}%</span>` : ''}</div>
       <div class="product-body"><h3 class="product-title">${esc(p.title)}</h3>${cardPriceHTML(p)}</div>
@@ -1752,7 +1786,7 @@ function setStage() {
   const m = curMedia[gIdx], n = curMedia.length;
   $('stage').innerHTML = (!m ? '<div class="noimg">لا توجد صورة</div>'
     : m.type === 'video' ? `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`
-    : `<img src="${esc(m.url)}" alt="" />`) +
+    : `<img src="${esc(m.url)}" alt="" decoding="async" />`) +
     (n > 1 ? `<button type="button" class="arrow prev" data-dir="-1" aria-label="السابق">›</button><button type="button" class="arrow next" data-dir="1" aria-label="التالي">‹</button><span class="count">${gIdx + 1} / ${n}</span>` : '');
   document.querySelectorAll('.th').forEach((t, i) => t.classList.toggle('on', i === gIdx));
 }
@@ -1765,7 +1799,7 @@ function showDetail(p, opts = {}) {
   document.body.classList.add('in-detail');
   const pct = discPct(p);
   const thumbs = curMedia.length > 1 ? `<div class="thumbs">${curMedia.map((x, i) => `<button type="button" class="th" data-i="${i}" aria-label="وسائط ${i + 1}">${
-    x.type === 'video' ? `<video src="${esc(x.url)}#t=0.1" preload="metadata" muted></video><i>▶</i>` : `<img src="${esc(x.url)}" alt="" />`}</button>`).join('')}</div>` : '';
+    x.type === 'video' ? `<video src="${esc(x.url)}#t=0.1" preload="metadata" muted></video><i>▶</i>` : `<img src="${esc(x.url)}" alt="" loading="lazy" decoding="async" />`}</button>`).join('')}</div>` : '';
   $('detailCard').innerHTML = `<div><div class="stage" id="stage"></div>${thumbs}</div>
     <div>
       <div class="detail-meta">
@@ -1862,11 +1896,15 @@ $('pFiles').onchange = e => { files = files.concat([...e.target.files]).slice(0,
 async function compressImage(f) {
   if (!f.type.startsWith('image/') || /gif|svg/.test(f.type)) return f;
   try {
-    const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const bmp = await createImageBitmap(f), k = Math.min(1, 1440 / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'), x = c.getContext('2d');
     c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
     x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
-    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+    const webpBlob = await new Promise(res => c.toBlob(res, 'image/webp', 0.78));
+    if (webpBlob && webpBlob.size < f.size) {
+      return new File([webpBlob], f.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' });
+    }
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.8));
     return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f;
   } catch { return f; }
 }
@@ -1934,10 +1972,12 @@ $('productForm').addEventListener('submit', async e => {
         media
       };
 
-      const { data, error } = await supabase.from('products').update(row).eq('id', editingId).select().single();
+      const { data, error } = await supabase.from('products').update(row).eq('id', editingId).select('id, title, price, old_price, condition, description, image_url, media, created_at').single();
       if (error) throw new Error('تعذر حفظ التعديلات: ' + error.message);
       const updatedItem = data || { ...(cur || {}), ...row, id: editingId };
+      invalidateProductsCache();
       products = products.map(x => String(x.id) === String(editingId) ? updatedItem : x);
+      productsCacheAt = Date.now();
       resetForm();
       $('adminPanel').classList.remove('open');
       renderProducts();
@@ -1956,9 +1996,11 @@ $('productForm').addEventListener('submit', async e => {
         image_url: cover ? cover.url : '',
         media
       };
-      const { data, error } = await supabase.from('products').insert([row]).select().single();
+      const { data, error } = await supabase.from('products').insert([row]).select('id, title, price, old_price, condition, description, image_url, media, created_at').single();
       if (error) throw new Error('تعذر حفظ المنتج: ' + error.message);
-      products.unshift(data);
+      invalidateProductsCache();
+      if (data) products.unshift(data);
+      productsCacheAt = Date.now();
       resetForm();
       goHome();
       renderProducts();
@@ -2004,7 +2046,9 @@ async function removeProduct(id) {
   if (!ownerMode || !confirm('هل تريد حذف هذا المنتج نهائياً؟')) return;
   const { error } = await supabase.from('products').delete().eq('id', id);
   if (error) return showStatus('تعذر حذف المنتج: ' + error.message);
+  invalidateProductsCache();
   products = products.filter(p => String(p.id) !== String(id));
+  productsCacheAt = Date.now();
   renderProducts(); route();
   showStatus('تم حذف المنتج بنجاح.');
 }
@@ -2029,6 +2073,7 @@ $('shareLinkBtn').onclick = async () => {
 document.addEventListener('click', e => {
   const t = e.target;
   let b;
+  if (t.closest('[data-retry-products]')) return loadProducts(true);
   if ((b = t.closest('[data-edit]'))) return startEdit(b.dataset.edit);
   if ((b = t.closest('[data-del]'))) return removeProduct(b.dataset.del);
   if ((b = t.closest('[data-del-rev]'))) return removeReview(b.dataset.delRev);
@@ -2073,8 +2118,7 @@ document.addEventListener('keydown', e => {
 
 window.addEventListener('hashchange', route);
 mountReviewsSection();
-loadReviews();
-loadProducts();
+Promise.all([loadReviews(), loadProducts()]);
 </script>
 </body>
 </html>
